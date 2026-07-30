@@ -265,9 +265,10 @@ function initMode2() {
     // Checkpage (URL)
     const isPaginationPage = window.location.pathname.includes('/page/') || 
                              (window.location.pathname !== '/' && window.location.pathname !== '/index.html');
+    const isFirstHomePage = window.location.pathname === '/' || window.location.pathname === '/index.html';
     
     // Checkcontent (sessionStoragestate)
-    const hasSwitched = sessionStorage.getItem('homeBigImageSwitched') === 'true';
+    const hasSwitched = !isFirstHomePage && sessionStorage.getItem('homeBigImageSwitched') === 'true';
     
     // CheckPJAX
     const isPjaxToHome = sessionStorage.getItem('pjaxToHomePage') === 'true';
@@ -325,6 +326,20 @@ function initMode2() {
             showContent();
         });
     }
+
+    if (window.homeBigImageMode2KeyHandler) {
+        document.removeEventListener('keydown', window.homeBigImageMode2KeyHandler);
+    }
+
+    window.homeBigImageMode2KeyHandler = function(e) {
+        if (isContentShown || !isMode2AdvanceKey(e) || shouldIgnoreMode2Key(e)) {
+            return;
+        }
+
+        e.preventDefault();
+        showContent();
+    };
+    document.addEventListener('keydown', window.homeBigImageMode2KeyHandler);
     
     // Listen for scroll events - showcontent
     let scrollTimer = null;
@@ -375,6 +390,23 @@ function initMode2() {
     
     // Add
     addMode2Effects();
+}
+
+function isMode2AdvanceKey(e) {
+    return e.code === 'Space' || e.key === ' ' || e.key === 'Spacebar' || e.key === 'Enter';
+}
+
+function shouldIgnoreMode2Key(e) {
+    if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey) {
+        return true;
+    }
+
+    const target = e.target;
+    if (!target || !target.closest) {
+        return false;
+    }
+
+    return Boolean(target.closest('input, textarea, select, button, a, [contenteditable="true"]'));
 }
 
 // Add
