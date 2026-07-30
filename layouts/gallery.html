@@ -5,10 +5,10 @@
     <p class="gallery-description">Beautiful moments from everyday life</p>
   </header>
 
-  {{ if .Site.Data.gallery }}
+  {{ if hugo.Data.gallery }}
   <!-- gallerycoverlist -->
   <div class="gallery-albums-view" id="gallery-albums-view">
-    {{ $galleryData := .Site.Data.gallery }}
+    {{ $galleryData := hugo.Data.gallery }}
     
     {{/* categoriesgallery: */}}
     {{ $featuredGroups := slice }}
@@ -148,7 +148,7 @@
 
 <!-- image -->
 <script id="gallery-data" type="application/json">
-{{- .Site.Data.gallery | jsonify | safeJS -}}
+{{- hugo.Data.gallery | jsonify | safeJS -}}
 </script>
 {{ end }}
 

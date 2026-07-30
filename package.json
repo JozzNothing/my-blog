@@ -4,10 +4,10 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "submit-urls": "python submit_urls_to_search_engine.py",
+    "test": "hugo --panicOnWarning --cleanDestinationDir",
+    "submit-urls": "node scripts/submit-urls.js",
     "build": "hugo --cleanDestinationDir",
-    "build:submit": "hugo --cleanDestinationDir && python submit_urls_to_search_engine.py"
+    "build:submit": "npm run build && npm run submit-urls"
   },
   "keywords": [],
   "author": "",

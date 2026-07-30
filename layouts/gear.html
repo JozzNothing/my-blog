@@ -12,8 +12,8 @@
   <div class="gear-container">
     <!-- Source comment translated from the original theme -->
     <div class="gear-groups">
-      {{ if .Site.Data.gear }}
-        {{ $gearData := .Site.Data.gear }}
+      {{ if hugo.Data.gear }}
+        {{ $gearData := hugo.Data.gear }}
         {{ range $groupIndex, $group := $gearData.groups }}
         <div class="gear-group">
           <div class="group-header">

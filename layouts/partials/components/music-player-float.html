@@ -3,9 +3,9 @@
 {{ $enableFloat := $floatConfig.enabled | default false }}
 {{ if $enableFloat }}
   {{/* floatingmusic player - settingsdata: data/music-planet.yaml */}}
-  {{ $musicPlanetData := index site.Data "music-planet" }}
+  {{ $musicPlanetData := index hugo.Data "music-planet" }}
   {{ if not $musicPlanetData }}
-    {{ $musicPlanetData = index site.Data "demius2" "music-planet" }}
+    {{ $musicPlanetData = index hugo.Data "demius2" "music-planet" }}
   {{ end }}
   {{ $musicSections := slice }}
   {{ if and $musicPlanetData $musicPlanetData.sections }}
@@ -188,7 +188,7 @@
   window.musicFloatPlayerConfig = {
     enabled: {{ $enableFloat }},
     itemsCount: {{ $itemsCount }},
-    dataSource: '{{ if index site.Data "music-planet" }}music-planet{{ else }}demius2/music-planet{{ end }}'
+    dataSource: '{{ if index hugo.Data "music-planet" }}music-planet{{ else }}demius2/music-planet{{ end }}'
   };
 </script>
     {{ else }}

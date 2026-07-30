@@ -2,7 +2,7 @@
 {{ $popupConfig := .Site.Params.popup }}
 {{ if and $popupConfig $popupConfig.enable }}
   {{/* popupcomponent */}}
-  {{ $popupData := index site.Data "popup" }}
+  {{ $popupData := index hugo.Data "popup" }}
   {{ if $popupData }}
     {{ range $popupData }}
       {{ if .enable }}

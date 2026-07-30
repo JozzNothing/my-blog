@@ -3,7 +3,7 @@
 {{ $hidePostImageBanners := .Site.Params.images.hidePostImageBanners }}
 {{ if and $carouselConfig $carouselConfig.enable (not $hidePostImageBanners) }}
   {{/* data/carousel.yaml carouselsettings */}}
-  {{ $carouselData := index site.Data "carousel" }}
+  {{ $carouselData := index hugo.Data "carousel" }}
   {{ $carouselItems := $carouselData.items | default $carouselConfig.items | default slice }}
   
   {{ $showOnPages := $carouselConfig.showOnPages }}

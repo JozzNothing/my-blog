@@ -25,6 +25,7 @@ jobs:
     env:
       HUGO_VERSION: 0.161.1
       NODE_VERSION: 24
+      SITE_URL: https://do2z57.kcsc.vn/
       TZ: Asia/Ho_Chi_Minh
     steps:
       - name: Checkout
@@ -62,14 +63,14 @@ jobs:
           hugo \
             --gc \
             --minify \
-            --baseURL "${{ steps.pages.outputs.base_url }}/" \
+            --baseURL "${SITE_URL}" \
             --cacheDir "${{ runner.temp }}/hugo_cache"
 
       - name: Fix project Pages paths
-        run: node scripts/fix-pages-paths.js public "${{ steps.pages.outputs.base_url }}"
+        run: node scripts/fix-pages-paths.js public "${SITE_URL}"
 
       - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v4
         with:
           path: ./public
 

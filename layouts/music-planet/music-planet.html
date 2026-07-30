@@ -7,7 +7,7 @@
 
   <div class="planet-content">
     {{/* Render data/music-planet.yaml */}}
-    {{ $data := index site.Data "music-planet" }}
+    {{ $data := index hugo.Data "music-planet" }}
     {{ if and $data $data.sections }}
     <div class="planet-grid">
       {{ range $sec := $data.sections }}
