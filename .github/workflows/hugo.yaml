@@ -65,6 +65,9 @@ jobs:
             --baseURL "${{ steps.pages.outputs.base_url }}/" \
             --cacheDir "${{ runner.temp }}/hugo_cache"
 
+      - name: Fix project Pages paths
+        run: node scripts/fix-pages-paths.js public "${{ steps.pages.outputs.base_url }}"
+
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:

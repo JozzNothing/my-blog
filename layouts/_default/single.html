@@ -142,7 +142,7 @@
   <div class="post-copyright">
     <p><i class="fas fa-info-circle"></i> Author：<strong><a href="{{ site.BaseURL }}" rel="noopener noreferrer">{{ site.Params.author }}</a></strong></p>
     <p><i class="fas fa-link"></i> Post link：
-      <a href="{{ .RelPermalink }}">{{ strings.TrimSuffix "/" site.BaseURL }}{{ .RelPermalink }}</a>
+      <a href="{{ .RelPermalink }}">{{ .Permalink }}</a>
     </p>
     
     <!-- <script> /* : href , text show */ const encoded = '{{ .RelPermalink }}'; const decoded = decodeURIComponent(encoded); const link = document.getElementById('pretty-link'); link.textContent = '{{ strings.TrimSuffix "/" site.BaseURL }}' + decoded; link.href = encoded; // , </script> -->
