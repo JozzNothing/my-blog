@@ -15,6 +15,8 @@ function initHomeBigImage() {
     const enabled = getConfig('homeBigImageEnabled') === 'true';
     const mode = getConfig('homeBigImageMode') || 'mode1';
     
+    clearHomeBigImageGlobalHandlers();
+
     if (!enabled) return;
     
     // SetCSS
@@ -25,6 +27,50 @@ function initHomeBigImage() {
     } else if (mode === 'mode2') {
         initMode2();
     }
+}
+
+function bindHomeBigImageGlobalHandler(key, target, eventName, handler, options) {
+    if (window[key]) {
+        target.removeEventListener(eventName, window[key]);
+    }
+
+    window[key] = handler;
+    target.addEventListener(eventName, handler, options);
+}
+
+function clearHomeBigImageGlobalHandlers() {
+    const handlers = [
+        ['__homeBigImageMode1KeyHandler', document, 'keydown'],
+        ['__homeBigImageMode2KeyHandler', document, 'keydown'],
+        ['__homeBigImageMode2WheelHandler', window, 'wheel']
+    ];
+
+    handlers.forEach(([key, target, eventName]) => {
+        if (window[key]) {
+            target.removeEventListener(eventName, window[key]);
+            window[key] = null;
+        }
+    });
+}
+
+function isHomeBigImageAdvanceKey(event) {
+    return event.code === 'Space' ||
+           event.key === ' ' ||
+           event.key === 'Spacebar' ||
+           event.key === 'Enter';
+}
+
+function shouldIgnoreHomeBigImageShortcut(event) {
+    if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey) {
+        return true;
+    }
+
+    const target = event.target;
+    if (!target || !target.closest) {
+        return false;
+    }
+
+    return Boolean(target.closest('input, textarea, select, button, a, [contenteditable="true"]'));
 }
 
 // SetCSS
@@ -129,6 +175,15 @@ function initMode1() {
         e.preventDefault();
         e.stopPropagation();
         toggleContent();
+    });
+
+    bindHomeBigImageGlobalHandler('__homeBigImageMode1KeyHandler', document, 'keydown', function(e) {
+        if (isContentVisible || !isHomeBigImageAdvanceKey(e) || shouldIgnoreHomeBigImageShortcut(e)) {
+            return;
+        }
+
+        e.preventDefault();
+        showContent();
     });
     
     // contentshow
@@ -325,6 +380,31 @@ function initMode2() {
             showContent();
         });
     }
+
+    bigImageSection.addEventListener('click', function(e) {
+        if (isContentShown) return;
+
+        e.preventDefault();
+        showContent();
+    });
+
+    bindHomeBigImageGlobalHandler('__homeBigImageMode2KeyHandler', document, 'keydown', function(e) {
+        if (isContentShown || !isHomeBigImageAdvanceKey(e) || shouldIgnoreHomeBigImageShortcut(e)) {
+            return;
+        }
+
+        e.preventDefault();
+        showContent();
+    });
+
+    bindHomeBigImageGlobalHandler('__homeBigImageMode2WheelHandler', window, 'wheel', function(e) {
+        if (isContentShown || Math.abs(e.deltaY) < 2) {
+            return;
+        }
+
+        e.preventDefault();
+        showContent();
+    }, { passive: false });
     
     // Listen for scroll events - showcontent
     let scrollTimer = null;
