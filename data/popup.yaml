@@ -1,0 +1,69 @@
+- id: "popup-1"
+  enable: false
+  title: "Welcome"
+  content: |
+    <p>Welcome to my blog.</p>
+    <p>This is where I share technical notes and daily records.</p>
+  mode: "modal"
+  position: "center"
+  width: "500px"
+  height: "auto"
+  showCloseButton: true
+  showOverlay: true
+  closeOnOverlayClick: true
+  closeOnEscape: true
+  autoClose: false
+  delay: 0
+  cookieName: "popup_1_closed"
+  cookieExpire: 0
+  showOnce: true
+  customCSS: ""
+  customJS: ""
+  showOnPages:
+    - "home"
+
+- id: "popup-2"
+  enable: true
+  title: "Notice"
+  content: |
+    <p>The Demius theme version has been updated.</p>
+  mode: "toast"
+  position: "top-right"
+  width: "360px"
+  height: "auto"
+  showCloseButton: true
+  showOverlay: false
+  closeOnOverlayClick: false
+  closeOnEscape: true
+  autoClose: 5000
+  delay: 1000
+  cookieName: "popup_2_closed"
+  cookieExpire: 0
+  showOnce: true
+  customCSS: ""
+  customJS: ""
+  showOnPages:
+    - "all"
+
+- id: "popup-3"
+  enable: false
+  title: "Important Notice"
+  content: |
+    <p>Maintenance notice: the site will be maintained from 22:00 to 24:00 tonight.</p>
+  mode: "banner"
+  position: "top"
+  width: "100%"
+  height: "auto"
+  showCloseButton: true
+  showOverlay: false
+  closeOnOverlayClick: false
+  closeOnEscape: true
+  autoClose: false
+  delay: 0
+  cookieName: "popup_3_closed"
+  cookieExpire: 1
+  showOnce: true
+  customCSS: ""
+  customJS: "console.log('Banner popup loaded');"
+  showOnPages:
+    - "all"

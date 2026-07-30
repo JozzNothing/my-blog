@@ -1,0 +1,58 @@
+#+title: Setting Vi
+
+* setting ~/booklist~
+- ~/my-blog/data/booklist.yaml~ : hiệu chỉnh nội dung chính
+- ~/my-blog/layouts/booklist.html~ : xử lí hiển thị file
+
+* setting ~/pjax~
+- chỉnh trong ~hugo.toml~ dòng ~pjax = true~ nếu muốn cho web mượt mà không cần reload tải lại, còn nếu tải lại thì cũng không sao
+
+* setting Menu
+đã bỏ đi ~projects~ của Menu Setting của ~hugo.toml~
+gốc ban đầu như sau:
+
+#+begin_src toml
+# Multi-level menu example
+    [[menu.main]]
+      name = "Projects"
+      identifier = "projects"
+      weight = 7
+      [menu.main.params]
+        icon = "/img/icons/web.svg"
+
+    [[menu.main]]
+      name = "Web Development"
+      url = "https://example.com/"
+      weight = 1
+      parent = "projects"
+      [menu.main.params]
+        icon = "/img/icons/web.svg"
+
+    [[menu.main]]
+      name = "Mobile Apps"
+      url = "https://example.com/"
+      weight = 2
+      parent = "projects"
+      [menu.main.params]
+        icon = "/img/icons/shouji.svg"
+#+end_src
+
+* settings QR for reward button
+- ~hugo.toml~ tại Reward Button Settings : chỉnh đường dẫn đến ảnh, chưa chỉnh được text hiển thị trên web
+- để thay nhãn thì cần ~my-blog/layouts/_default/single.html~
+
+phải thay cả tên biến và đường dẫn ảnh kèm theo tên hiển thị ví dụ như:
+#+begin_src html
+<div class="reward-qrcodes">
+         {{ IF .Site.Params.reward.mbbank }}
+          <div class="reward-qrcode">
+            <img src="{{ .Site.Params.reward.mbbank }}" alt="MBbank Pay">
+            <p>MBbank Pay</p>
+          </div>
+          {{ end }}
+          {{ if .Site.Params.reward.alipay }}
+          <div class="reward-qrcode">
+            <img src="{{ .Site.Params.reward.alipay }}" alt="Alipay">
+            <p>Alipay</p>
+          </div>
+#+end_src

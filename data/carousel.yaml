@@ -1,0 +1,12 @@
+items:
+  - type: "image"
+    image: "/img/bj.jpg"
+    title: "Demius Theme Demo"
+    description: "Visit the latest demo site"
+    link: "https://blog.demius.tech"
+
+  - type: "image"
+    image: "/img/bj.jpg"
+    title: "Theme Configuration Docs"
+    description: "Read the full usage guide"
+    link: "https://blog.demius.tech"

@@ -184,8 +184,8 @@
     <script>
       window.siteConfig = {
         pjaxEnabled: '{{ .Site.Params.pjax }}',
-        artalkServer: '{{ if .Site.Params.comment.enable }}{{ .Site.Params.comment.artalk.server }}{{ end }}',
-        artalkSite: '{{ if .Site.Params.comment.enable }}{{ .Site.Params.comment.artalk.site }}{{ end }}',
+        artalkServer: '{{ .Site.Params.comment.artalk.server }}',
+        artalkSite: '{{ .Site.Params.comment.artalk.site }}',
         {{/* Pinned badge icon and text color settings. */}}
         {{ with .Site.Params.pinned.iconColor }}
         pinnedIconColor: '{{ . }}',
@@ -361,6 +361,11 @@
   {{ end }}
   {{ end }}
   
+  {{/* Friends Feed script, loaded globally so PJAX navigation can call it. */}}
+  {{ with resources.Get "js/_friends-circle.js" | js.Build | minify | fingerprint }}
+    <script defer src="{{ .RelPermalink }}"></script>
+  {{ end }}
+  
   {{/* Initial comment-system setup for non-PJAX visits. */}}
   {{ if and site.Params.comment.enable (eq site.Params.comment.system "artalk") }}
   <script>
@@ -450,8 +455,8 @@
           // PJAX setting; this overrides the earlier value if already defined.
           pjaxEnabled: '{{ .Site.Params.pjax | default "false" }}',
           // Artalk comment-system settings; this overrides earlier values if present.
-          artalkServer: '{{ if .Site.Params.comment.enable }}{{ .Site.Params.comment.artalk.server }}{{ end }}',
-          artalkSite: '{{ if .Site.Params.comment.enable }}{{ .Site.Params.comment.artalk.site }}{{ end }}',
+          artalkServer: '{{ .Site.Params.comment.artalk.server | default "https://site.demius.tech" }}',
+          artalkSite: '{{ .Site.Params.comment.artalk.site | default "demius" }}',
           // Umami analytics settings for post views.
           umamiApiUrl: '{{ .Site.Params.analytics.umami.apiUrl | default "" }}',
           umamiUseForPostViews: {{ if .Site.Params.analytics.umami.useForPostViews }}{{ .Site.Params.analytics.umami.useForPostViews }}{{ else }}true{{ end }},
@@ -492,7 +497,7 @@
               showTime: {{ if isset .Site.Params "topAnnouncement" }}{{ if isset .Site.Params.topAnnouncement "shuoshuo" }}{{ if isset .Site.Params.topAnnouncement.shuoshuo "showTime" }}{{ .Site.Params.topAnnouncement.shuoshuo.showTime }}{{ else }}true{{ end }}{{ else }}true{{ end }}{{ else }}true{{ end }},
               cacheDuration: {{ if isset .Site.Params "topAnnouncement" }}{{ if isset .Site.Params.topAnnouncement "shuoshuo" }}{{ if isset .Site.Params.topAnnouncement.shuoshuo "cacheDuration" }}{{ .Site.Params.topAnnouncement.shuoshuo.cacheDuration }}{{ else }}1800000{{ end }}{{ else }}1800000{{ end }}{{ else }}1800000{{ end }},
               clickable: {{ if isset .Site.Params "topAnnouncement" }}{{ if isset .Site.Params.topAnnouncement "shuoshuo" }}{{ if isset .Site.Params.topAnnouncement.shuoshuo "clickable" }}{{ .Site.Params.topAnnouncement.shuoshuo.clickable }}{{ else }}true{{ end }}{{ else }}true{{ end }}{{ else }}true{{ end }},
-              shuoshuoPageUrl: '{{ if isset .Site.Params "topAnnouncement" }}{{ if isset .Site.Params.topAnnouncement "shuoshuo" }}{{ if isset .Site.Params.topAnnouncement.shuoshuo "shuoshuoPageUrl" }}{{ .Site.Params.topAnnouncement.shuoshuo.shuoshuoPageUrl }}{{ else }}{{ end }}{{ else }}{{ end }}{{ else }}{{ end }}'
+              shuoshuoPageUrl: '{{ if isset .Site.Params "topAnnouncement" }}{{ if isset .Site.Params.topAnnouncement "shuoshuo" }}{{ if isset .Site.Params.topAnnouncement.shuoshuo "shuoshuoPageUrl" }}{{ .Site.Params.topAnnouncement.shuoshuo.shuoshuoPageUrl }}{{ else }}/shuoshuo/{{ end }}{{ else }}/shuoshuo/{{ end }}{{ else }}/shuoshuo/{{ end }}'
             }
           },
           // Link-card and redirect settings.

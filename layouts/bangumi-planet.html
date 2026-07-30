@@ -1,0 +1,221 @@
+{{ define "content" }}
+{{ $data := index site.Data "bangumi-planet" }}
+<div class="bangumi-planet-page">
+  <header class="bangumi-header">
+    <h1 class="bangumi-title">{{ .Title }}</h1>
+    {{ with .Description }}<p class="bangumi-desc">{{ . }}</p>{{ end }}
+  </header>
+
+  <div class="bangumi-container">
+    <!-- list -->
+    {{ if and $data $data.bangumi }}
+    <div class="bangumi-tabs">
+      <button class="tab-btn active" data-tab="wantWatch">Planned</button>
+      <button class="tab-btn" data-tab="watching">Watching</button>
+      <button class="tab-btn" data-tab="watched">Completed</button>
+    </div>
+
+    <!-- list -->
+    <div class="bangumi-tab-content active" id="wantWatch">
+      {{ if $data.bangumi.wantWatch }}
+      <div class="bangumi-grid">
+        {{ range $data.bangumi.wantWatch }}
+        <div class="bangumi-card" onclick="window.open('{{ .link }}', '_blank')">
+          <div class="bangumi-cover">
+            <img src="{{ .cover }}" alt="{{ .title }}" loading="lazy" onerror="this.src='/img/404.jpg'">
+            {{ if .score }}<div class="bangumi-score">{{ .score }}</div>{{ end }}
+          </div>
+          <div class="bangumi-info">
+            <h3 class="bangumi-title-text">{{ .title }}</h3>
+            <div class="bangumi-meta">
+              {{ if .type }}<span class="bangumi-type">{{ .type }}</span>{{ end }}
+              {{ if .area }}<span class="bangumi-area">{{ .area }}</span>{{ end }}
+              {{ if .totalCount }}<span class="bangumi-count">{{ .totalCount }}</span>{{ end }}
+            </div>
+            {{ if .des }}
+            <p class="bangumi-description">{{ .des }}</p>
+            {{ end }}
+            {{ if .progress }}
+            <div class="bangumi-progress">
+              <span>观看Progress：{{ .progress }}</span>
+              {{ $parts := split .progress "/" }}
+              {{ if eq (len $parts) 2 }}
+              {{ $current := index $parts 0 }}
+              {{ $total := index $parts 1 }}
+              <div class="progress-bar" data-current="{{ $current }}" data-total="{{ $total }}">
+                <div class="progress-fill"></div>
+              </div>
+              {{ end }}
+            </div>
+            {{ end }}
+          </div>
+        </div>
+        {{ end }}
+      </div>
+      {{ else }}
+      <div class="bangumi-empty">暂无Planned的番剧</div>
+      {{ end }}
+    </div>
+
+    <!-- list -->
+    <div class="bangumi-tab-content" id="watching">
+      {{ if $data.bangumi.watching }}
+      <div class="bangumi-grid">
+        {{ range $data.bangumi.watching }}
+        <div class="bangumi-card" onclick="window.open('{{ .link }}', '_blank')">
+          <div class="bangumi-cover">
+            <img src="{{ .cover }}" alt="{{ .title }}" loading="lazy" onerror="this.src='/img/404.jpg'">
+            {{ if .score }}<div class="bangumi-score">{{ .score }}</div>{{ end }}
+          </div>
+          <div class="bangumi-info">
+            <h3 class="bangumi-title-text">{{ .title }}</h3>
+            <div class="bangumi-meta">
+              {{ if .type }}<span class="bangumi-type">{{ .type }}</span>{{ end }}
+              {{ if .area }}<span class="bangumi-area">{{ .area }}</span>{{ end }}
+              {{ if .totalCount }}<span class="bangumi-count">{{ .totalCount }}</span>{{ end }}
+            </div>
+            {{ if .des }}
+            <p class="bangumi-description">{{ .des }}</p>
+            {{ end }}
+            {{ if .progress }}
+            <div class="bangumi-progress">
+              <span>观看Progress：{{ .progress }}</span>
+              {{ $parts := split .progress "/" }}
+              {{ if eq (len $parts) 2 }}
+              {{ $current := index $parts 0 }}
+              {{ $total := index $parts 1 }}
+              <div class="progress-bar" data-current="{{ $current }}" data-total="{{ $total }}">
+                <div class="progress-fill"></div>
+              </div>
+              {{ end }}
+            </div>
+            {{ end }}
+          </div>
+        </div>
+        {{ end }}
+      </div>
+      {{ else }}
+      <div class="bangumi-empty">暂无Watching的番剧</div>
+      {{ end }}
+    </div>
+
+    <!-- list -->
+    <div class="bangumi-tab-content" id="watched">
+      {{ if $data.bangumi.watched }}
+      <div class="bangumi-grid">
+        {{ range $data.bangumi.watched }}
+        <div class="bangumi-card" onclick="window.open('{{ .link }}', '_blank')">
+          <div class="bangumi-cover">
+            <img src="{{ .cover }}" alt="{{ .title }}" loading="lazy" onerror="this.src='/img/404.jpg'">
+            {{ if .score }}<div class="bangumi-score">{{ .score }}</div>{{ end }}
+          </div>
+          <div class="bangumi-info">
+            <h3 class="bangumi-title-text">{{ .title }}</h3>
+            <div class="bangumi-meta">
+              {{ if .type }}<span class="bangumi-type">{{ .type }}</span>{{ end }}
+              {{ if .area }}<span class="bangumi-area">{{ .area }}</span>{{ end }}
+              {{ if .totalCount }}<span class="bangumi-count">{{ .totalCount }}</span>{{ end }}
+            </div>
+            {{ if .des }}
+            <p class="bangumi-description">{{ .des }}</p>
+            {{ end }}
+            {{ if .progress }}
+            <div class="bangumi-progress">
+              <span>观看Progress：{{ .progress }}</span>
+              {{ $parts := split .progress "/" }}
+              {{ if eq (len $parts) 2 }}
+              {{ $current := index $parts 0 }}
+              {{ $total := index $parts 1 }}
+              <div class="progress-bar" data-current="{{ $current }}" data-total="{{ $total }}">
+                <div class="progress-fill"></div>
+              </div>
+              {{ end }}
+            </div>
+            {{ end }}
+          </div>
+        </div>
+        {{ end }}
+      </div>
+      {{ else }}
+      <div class="bangumi-empty">暂无Completed的番剧</div>
+      {{ end }}
+    </div>
+    {{ else }}
+    <div class="bangumi-empty">No watch data yet. Add data in data/bangumi-planet.yaml.</div>
+    {{ end }}
+
+    <!-- pagecontent -->
+    {{ with .Content }}
+    <div class="bangumi-content">
+      <div class="post-content">
+        {{ . }}
+      </div>
+    </div>
+    {{ end }}
+  </div>
+
+  <!-- Comments -->
+  {{ partial "comment.html" . }}
+</div>
+
+<script>
+// comments
+function initBangumiPage() {
+  // tabsCalculate - PJAX
+  const bangumiContainer = document.querySelector('.bangumi-planet-page');
+  if (!bangumiContainer) return;
+  
+  // tabs,
+  if (bangumiContainer._bangumiTabHandler) {
+    bangumiContainer.removeEventListener('click', bangumiContainer._bangumiTabHandler);
+  }
+  
+  // RemoveListen for ()
+  bangumiContainer._bangumiTabHandler = function(e) {
+    const btn = e.target.closest('.tab-btn');
+    if (!btn) return;
+    
+    const targetTab = btn.getAttribute('data-tab');
+    if (!targetTab) return;
+    
+    // Create
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.bangumi-tab-content').forEach(c => c.classList.remove('active'));
+    
+    // Removestate
+    btn.classList.add('active');
+    const targetContent = document.getElementById(targetTab);
+    if (targetContent) {
+      targetContent.classList.add('active');
+    }
+  };
+  
+  // currenttabs
+  bangumiContainer.addEventListener('click', bangumiContainer._bangumiTabHandler);
+  
+  // Bind eventsListen for
+  const progressBars = document.querySelectorAll('.progress-bar[data-current][data-total]');
+  progressBars.forEach(bar => {
+    const current = parseInt(bar.getAttribute('data-current'));
+    const total = parseInt(bar.getAttribute('data-total'));
+    if (total > 0) {
+      const percent = Math.min(100, Math.round((current / total) * 100));
+      const fill = bar.querySelector('.progress-fill');
+      if (fill) {
+        fill.style.width = percent + '%';
+      }
+    }
+  });
+}
+
+// Calculatewidth
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initBangumiPage);
+} else {
+  initBangumiPage();
+}
+
+// pageloadInitialize
+document.addEventListener('pjax:complete', initBangumiPage);
+</script>
+{{ end }}

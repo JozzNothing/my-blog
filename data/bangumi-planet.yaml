@@ -1,0 +1,43 @@
+anime:
+  wish:
+    - title: "Demon Slayer"
+      cover: "/img/bangumi/鬼灭之刃.webp"
+      url: "https://example.com/anime1"
+      totalCount: "12 episodes"
+      area: "Japan"
+      type: "Anime"
+      des: "A very engaging anime sample."
+      score: 8.5
+    - title: "SpongeBob SquarePants"
+      cover: "/img/bangumi/海绵宝宝.webp"
+      url: "https://example.com/anime2"
+      totalCount: "12 episodes"
+      area: "Japan"
+      type: "Anime"
+      des: "A fun show used as demo data."
+      score: 8.0
+
+  watching:
+    - title: "Ling Cage"
+      cover: "/img/bangumi/灵笼.webp"
+      url: "https://example.com/anime3"
+      totalCount: "24 episodes"
+      area: "Japan"
+      type: "Anime"
+      des: "A show currently being watched."
+      score: 9.0
+
+  watched:
+    - title: "The Outcast"
+      cover: "/img/bangumi/一人之下.webp"
+      url: "https://example.com/anime4"
+      totalCount: "12 episodes"
+      area: "Japan"
+      type: "Anime"
+      des: "A completed and recommended work."
+      score: 9.2
+
+movies:
+  wish: []
+  watching: []
+  watched: []

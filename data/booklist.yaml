@@ -1,0 +1,139 @@
+groups:
+  - name: "Featured"
+    books:
+      - name: "Featured Novel 1"
+        author: "Author A"
+        cover: "/img/bangumi/海绵宝宝.webp"
+        description: "A selected novel for the demo list."
+        rating: 9.5
+        tags: ["Fantasy", "Adventure"]
+        url: "https://example.com/book1"
+      - name: "Featured Novel 2"
+        author: "Author B"
+        cover: "/img/bangumi/海绵宝宝.webp"
+        description: "A classic sample work."
+        rating: 9.0
+        tags: ["Urban", "Supernatural"]
+        url: "https://example.com/book2"
+      - name: "Featured Novel 1"
+        author: "Author A"
+        cover: "/img/bangumi/海绵宝宝.webp"
+        description: "A selected novel for the demo list."
+        rating: 9.5
+        tags: ["Fantasy", "Adventure"]
+        url: "https://example.com/book1"
+      - name: "Featured Novel 2"
+        author: "Author B"
+        cover: "/img/bangumi/海绵宝宝.webp"
+        description: "A classic sample work."
+        rating: 9.0
+        tags: ["Urban", "Supernatural"]
+        url: "https://example.com/book2"
+      - name: "Featured Novel 1"
+        author: "Author A"
+        cover: "/img/bangumi/海绵宝宝.webp"
+        description: "A selected novel for the demo list."
+        rating: 9.5
+        tags: ["Fantasy", "Adventure"]
+        url: "https://example.com/book1"
+      - name: "Featured Novel 2"
+        author: "Author B"
+        cover: "/img/bangumi/海绵宝宝.webp"
+        description: "A classic sample work."
+        rating: 9.0
+        tags: ["Urban", "Supernatural"]
+        url: "https://example.com/book2"
+      - name: "Featured Novel 1"
+        author: "Author A"
+        cover: "/img/bangumi/海绵宝宝.webp"
+        description: "A selected novel for the demo list."
+        rating: 9.5
+        tags: ["Fantasy", "Adventure"]
+        url: "https://example.com/book1"
+      - name: "Featured Novel 2"
+        author: "Author B"
+        cover: "/img/bangumi/海绵宝宝.webp"
+        description: "A classic sample work."
+        rating: 9.0
+        tags: ["Urban", "Supernatural"]
+        url: "https://example.com/book2"
+
+  - name: "Recommended"
+    books:
+      - name: "Recommended Novel 1"
+        author: "Author C"
+        cover: "/img/bangumi/海绵宝宝.webp"
+        description: "A novel worth recommending."
+        rating: 8.8
+        tags: ["Sci-Fi", "Future"]
+        url: "https://example.com/book3"
+      - name: "Recommended Novel 2"
+        author: "Author D"
+        cover: "/img/bangumi/海绵宝宝.webp"
+        description: "Highly recommended."
+        rating: 8.5
+        tags: ["History", "Time Travel"]
+        url: "https://example.com/book4"
+
+  - name: "Popular"
+    books:
+      - name: "Popular Novel 1"
+        author: "Author E"
+        cover: "/img/bangumi/海绵宝宝.webp"
+        description: "A currently popular novel."
+        rating: 9.2
+        tags: ["Urban", "Modern"]
+        url: "https://example.com/book5"
+      - name: "Popular Novel 2"
+        author: "Author F"
+        cover: "/img/bangumi/海绵宝宝.webp"
+        description: "A trending recommendation."
+        rating: 8.9
+        tags: ["Romance", "Sweet"]
+        url: "https://example.com/book6"
+
+  - name: "New Books"
+    books:
+      - name: "New Book 1"
+        author: "Author G"
+        cover: "/img/bangumi/海绵宝宝.webp"
+        description: "Recently added."
+        rating: 8.6
+        tags: ["Mystery", "Detective"]
+        url: "https://example.com/book7"
+      - name: "New Book 2"
+        author: "Author H"
+        cover: "/img/bangumi/海绵宝宝.webp"
+        description: "Freshly released."
+        rating: 8.3
+        tags: ["Fantasy", "Magic"]
+        url: "https://example.com/book8"
+
+  - name: "Read"
+    books:
+      - name: "Finished Novel 1"
+        author: "Author I"
+        cover: "/img/bangumi/海绵宝宝.webp"
+        description: "A novel I have finished reading."
+        rating: 9.0
+        tags: ["Fantasy", "Adventure"]
+        url: "https://example.com/book9"
+
+  - name: "Reading"
+    books:
+      - name: "Current Novel 1"
+        author: "Author J"
+        cover: "/img/bangumi/海绵宝宝.webp"
+        description: "A novel I am currently reading."
+        rating: 8.7
+        tags: ["Urban", "Supernatural"]
+        url: "https://example.com/book10"
+
+  - name: "Want to Read"
+    books:
+      - name: "Planned Novel 1"
+        author: "Author K"
+        cover: "/img/bangumi/海绵宝宝.webp"
+        description: "A novel I plan to read."
+        tags: ["Sci-Fi", "Future"]
+        url: "https://example.com/book11"

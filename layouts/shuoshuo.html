@@ -1,0 +1,131 @@
+{{ define "content" }}
+<div class="shuoshuo-page">
+  <div id="talk"></div>
+  <div class="limit">- Only the latest 30 notes are shown -</div>
+</div>
+
+<!-- Comments -->
+{{ partial "comment.html" . }}
+
+<!-- comments -->
+<script>
+  // APlayerMetingJS - CDN (baseof.htmlload)
+  (function() {
+    const aplayerLoaded = typeof APlayer !== 'undefined' || document.querySelector('script[src*="aplayer"]');
+    const metingLoaded = typeof Meting !== 'undefined' || document.querySelector('script[src*="meting"]');
+    
+    // CheckAPlayerMetingload (baseof.htmlload)
+    if (aplayerLoaded && metingLoaded) {
+      return;
+    }
+    
+    const aplayerCSS = [
+      'https://unpkg.com/aplayer@1.10.1/dist/APlayer.min.css',
+      'https://cdn.jsdelivr.net/npm/aplayer@1.10.1/dist/APlayer.min.css'
+    ];
+    
+    const aplayerJS = [
+      'https://unpkg.com/aplayer@1.10.1/dist/APlayer.min.js',
+      'https://cdn.jsdelivr.net/npm/aplayer@1.10.1/dist/APlayer.min.js'
+    ];
+    
+    const metingCDNs = [
+      'https://unpkg.com/meting@2/dist/Meting.min.js',
+      'https://cdn.jsdelivr.net/npm/meting@2/dist/Meting.min.js'
+    ];
+    
+    let cssIndex = 0;
+    let jsIndex = 0;
+    let metingIndex = 0;
+    
+    // load, Return
+    function loadAPlayerCSS() {
+      if (cssIndex >= aplayerCSS.length) {
+        console.error('[Music Player] APlayer CSSall CDNs failed');
+        if (!aplayerLoaded) {
+          loadAPlayerJS(); // unpkg.com/aplayer@1.10.1/dist/APlayer.min.css',
+        } else if (!metingLoaded) {
+          loadMetingJS();
+        }
+        return;
+      }
+      
+      const link = document.createElement('link');
+      link.rel = 'stylesheet';
+      link.href = aplayerCSS[cssIndex];
+      link.media = 'all';
+      link.onerror = function() {
+        cssIndex++;
+        loadAPlayerCSS();
+      };
+      link.onload = function() {
+        if (!aplayerLoaded) {
+          loadAPlayerJS();
+        } else if (!metingLoaded) {
+          loadMetingJS();
+        }
+      };
+      document.head.appendChild(link);
+    }
+    
+    // cdn.jsdelivr.net/npm/aplayer@1.10.1/dist/APlayer.min.css'
+    function loadAPlayerJS() {
+      if (jsIndex >= aplayerJS.length) {
+        console.error('[Music Player] APlayer JSall CDNs failed');
+        if (!metingLoaded) {
+          loadMetingJS();
+        }
+        return;
+      }
+      
+      const script = document.createElement('script');
+      script.src = aplayerJS[jsIndex];
+      script.onerror = function() {
+        jsIndex++;
+        loadAPlayerJS();
+      };
+      script.onload = function() {
+        if (!metingLoaded) {
+          loadMetingJS();
+        }
+      };
+      document.head.appendChild(script);
+    }
+    
+    // unpkg.com/aplayer@1.10.1/dist/APlayer.min.js',
+    function loadMetingJS() {
+      if (metingIndex >= metingCDNs.length) {
+        console.error('[Music Player] MetingJSall CDNs failed');
+        return;
+      }
+      
+      const script = document.createElement('script');
+      script.src = metingCDNs[metingIndex];
+      script.onerror = function() {
+        metingIndex++;
+        loadMetingJS();
+      };
+      script.onload = function() {
+        window.dispatchEvent(new CustomEvent('metingjs:loaded'));
+      };
+      document.head.appendChild(script);
+    }
+    
+    // cdn.jsdelivr.net/npm/aplayer@1.10.1/dist/APlayer.min.js'
+    if (!aplayerLoaded) {
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', loadAPlayerCSS);
+      } else {
+        loadAPlayerCSS();
+      }
+    } else if (!metingLoaded) {
+      // unpkg.com/meting@2/dist/Meting.min.js',
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', loadMetingJS);
+      } else {
+        loadMetingJS();
+      }
+    }
+  })();
+</script>
+{{ end }}

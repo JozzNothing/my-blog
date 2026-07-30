@@ -1,0 +1,111 @@
+statistics:
+  totalAmount: 3680
+  totalCount: 15
+  updateDate: "2025-10-29"
+
+groups:
+  - name: "Theme Sponsors"
+    description: "Thanks to these friends for supporting the Demius theme."
+    supporters:
+      - name: "Alex Chen"
+        avatar: "https://picsum.photos/seed/supporter1/200/200"
+        amount: 520
+        date: "2025-10-01"
+        message: "The theme is clean, beautiful, and very useful."
+        level: "gold"
+      - name: "Lily Li"
+        avatar: "https://picsum.photos/seed/supporter2/200/200"
+        amount: 300
+        date: "2025-10-03"
+        message: "Thanks for the hard work. Keep going."
+        level: "silver"
+      - name: "Mia Wang"
+        avatar: "https://picsum.photos/seed/supporter3/200/200"
+        amount: 200
+        date: "2025-10-05"
+        message: "The theme is easy to use. Happy to support it."
+        level: "bronze"
+      - name: "David Chen"
+        avatar: "https://picsum.photos/seed/supporter4/200/200"
+        amount: 188
+        date: "2025-10-06"
+        message: "Very smooth experience."
+        level: "normal"
+
+  - name: "Content Supporters"
+    description: "Thanks to these friends for supporting the blog content."
+    supporters:
+      - name: "Nora Zhao"
+        avatar: "https://picsum.photos/seed/supporter5/200/200"
+        amount: 256
+        date: "2025-10-08"
+        message: "The articles are practical and helpful."
+        level: "silver"
+      - name: "Ben Liu"
+        avatar: "https://picsum.photos/seed/supporter6/200/200"
+        amount: 128
+        date: "2025-10-10"
+        message: "I learned a lot. Thanks for sharing."
+        level: "normal"
+      - name: "Gary Guan"
+        avatar: "https://picsum.photos/seed/supporter7/200/200"
+        amount: 99
+        date: "2025-10-12"
+        message: "The content is useful."
+        level: "normal"
+
+  - name: "Technical Exchange Support"
+    description: "Thanks to these friends for technical discussions and help."
+    supporters:
+      - name: "Victor Zhu"
+        avatar: "https://picsum.photos/seed/supporter8/200/200"
+        amount: 666
+        date: "2025-10-15"
+        message: "Let's keep improving together."
+        level: "gold"
+      - name: "Ryan Zhou"
+        avatar: "https://picsum.photos/seed/supporter9/200/200"
+        amount: 288
+        date: "2025-10-18"
+        message: "The code quality is high. I learned from it."
+        level: "silver"
+      - name: "Sam Sun"
+        avatar: "https://picsum.photos/seed/supporter10/200/200"
+        amount: 166
+        date: "2025-10-20"
+        message: "Thanks for answering technical questions."
+        level: "normal"
+
+  - name: "Other Supporters"
+    description: "Thanks to everyone who supports this site."
+    supporters:
+      - name: "Carl Cao"
+        avatar: "https://picsum.photos/seed/supporter11/200/200"
+        amount: 100
+        date: "2025-10-22"
+        message: "The site design is great."
+        level: "normal"
+      - name: "Luke Lu"
+        avatar: "https://picsum.photos/seed/supporter12/200/200"
+        amount: 88
+        date: "2025-10-24"
+        message: "Supporting the site owner."
+        level: "normal"
+      - name: "Diana Diao"
+        avatar: "https://picsum.photos/seed/supporter13/200/200"
+        amount: 66
+        date: "2025-10-25"
+        message: "The interface looks nice."
+        level: "normal"
+      - name: "Ian Sima"
+        avatar: "https://picsum.photos/seed/supporter14/200/200"
+        amount: 55
+        date: "2025-10-26"
+        message: "Powerful features."
+        level: "normal"
+      - name: "Howard Huang"
+        avatar: "https://picsum.photos/seed/supporter15/200/200"
+        amount: 50
+        date: "2025-10-29"
+        message: "Keep it up."
+        level: "normal"

@@ -1,4 +1,4 @@
-{{- /* Button shortcode. Supports href, text, icon, color, size, outline, block, target, and rel. */ -}}
+{{- /* buttoncode : {{< button "button" >}} {{< button href="link" text="button" >}} {{< button href="link" >}}button{{< /button >}} : - href: link (, Renderbutton) - text: button (, Innercontent) - icon: (FontAwesome, ) - color: buttoncolor (: primary, success, warning, danger, info, default) - size: button (: small, normal, large) - outline: styles (: true/false) - block: button (: true/false) - target: link (: _blank, _self) - rel: linkrel (: nofollow, noopener) : {{< button href="https://example.com" text="" >}} {{< button href="/posts/" color="primary" size="large" >}}post{{< /button >}} {{< button href="#" icon="fas fa-download" color="success" >}}{{< /button >}} {{< button href="#" color="danger" outline="true" >}}button{{< /button >}} */ -}}
 
 {{- $href := .Get "href" | default "" -}}
 {{- $text := .Get "text" | default "" -}}
@@ -10,6 +10,7 @@
 {{- $target := .Get "target" | default "_self" -}}
 {{- $rel := .Get "rel" | default "" -}}
 
+{{- /* example.com" text="" >}} */ -}}
 {{- $buttonText := "" -}}
 {{- $hasInner := false -}}
 {{- if $text -}}

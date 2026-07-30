@@ -1,0 +1,13 @@
+[
+  {
+    "title": "Welcome to the Friends Feed",
+    "link": "https://example.com/friends-feed",
+    "date": "2026-05-19",
+    "siteName": "Example Blog",
+    "siteUrl": "https://example.com",
+    "siteAvatar": "https://picsum.photos/seed/friend/100/100",
+    "siteGroup": "Tech Blogs",
+    "description": "This is an English sample item for the friends feed demo.",
+    "author": "Example Author"
+  }
+]

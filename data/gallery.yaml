@@ -1,0 +1,50 @@
+groups:
+  - name: "Travel Footprints"
+    description: "Beautiful moments from trips"
+    featured: true
+    cover: "https://mpimg.cn/view.php/9a0c6d6330e8f84f82bc59ec7c57f129.jpg"
+    photos:
+      - url: "https://mpimg.cn/view.php/9a0c6d6330e8f84f82bc59ec7c57f129.jpg"
+        title: "Beautiful Scenery"
+        description: "A view discovered during travel"
+        date: "2024-01-01"
+      - url: "https://mpimg.cn/view.php/7fc51efccb605654697bee5740ee2b44.jpg"
+        title: "City Night"
+        description: "The city after nightfall"
+        date: "2024-01-02"
+      - url: "https://mpimg.cn/view.php/7597d20300793aff89b959686e0e266b.jpg"
+        title: "Natural Landscape"
+        description: "A striking view of nature"
+        date: "2024-01-03"
+      - url: "https://mpimg.cn/view.php/28708ba322530b31a2addb9d98573466.jpg"
+        title: "Landscape"
+        description: "Another natural scene"
+        date: "2025-10-22"
+
+  - name: "Special Moments"
+    description: "Memorable moments worth keeping"
+    featured: true
+    cover: "https://xxxxxxx/file/blog/fm/1759453175352_02c6e0099041f57ddc72eee072df4555.jpg"
+    photos:
+      - url: "https://xxxxxxx/file/blog/fm/1761485612839_IMG_20251022_170142.jpg"
+        title: "Important Moment"
+        description: "A moment worth remembering"
+        date: "2025-10-01"
+      - url: "https://xxxxxx/file/blog/fm/1759452620821_17669583378173312.jpg"
+        title: "Good Memory"
+        description: "A warm memory"
+        date: "2025-10-02"
+
+  - name: "Blog"
+    description: "Homepage images and blog visuals"
+    featured: false
+    cover: "https://mpimg.cn/view.php/5fc307fd83a20252b4c87a16c84b5878.jpg"
+    photos:
+      - url: "https://mpimg.cn/view.php/b3adfd7377e5d1cbc6f040f194937a0c.jpg"
+        title: "Blog Homepage"
+        description: "My personal blog homepage"
+        date: "2025-10-26"
+      - url: "https://mpimg.cn/view.php/5fc307fd83a20252b4c87a16c84b5878.jpg"
+        title: "Coffee Time"
+        description: "A relaxed afternoon coffee moment"
+        date: "2025-10-26"

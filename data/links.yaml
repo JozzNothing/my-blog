@@ -1,0 +1,8 @@
+groups:
+  - name: "Blogs"
+    links:
+      - name: "Example Blog"
+        url: "https://blog.demius.tech/"
+        avatar: "https://blog.demius.tech/img/avatar.png"
+        description: "Time is life, Life is money, Money is life"
+        tags: ["Tech"]

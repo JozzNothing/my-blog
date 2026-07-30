@@ -212,7 +212,7 @@ hasCJKLanguage = true  # Enable CJK support to improve Chinese/Japanese/Korean t
 # Full-post encryption popup style settings
     popupTextColor = "#ffffff"  # Full-post encryption popup text and icon color (white by default)
     popupBackgroundColor = ""  # Full-post encryption popup background color (supports solid colors or gradients, such as "#667eea" or "linear-gradient(135deg, #667eea 0%, #764ba2 100%)")
-    popupBackgroundImage = ""  # Full-post encryption popup background image path (leave empty to disable it, for example: "/img/bg/encryption.jpg")
+    popupBackgroundImage = "/img/bj.jpg"  # Full-post encryption popup background image path (leave empty to disable it, for example: "/img/bg/encryption.jpg")
     
 # Partial encryption popup style settings (independent from full-post settings)
     partialPopupTextColor = "#ffffff"  # Partial encryption popup text and icon color (leave empty to use the default theme color)
@@ -221,7 +221,7 @@ hasCJKLanguage = true  # Enable CJK support to improve Chinese/Japanese/Korean t
   
 # ===== Carousel Settings =====
   [params.carousel]
-    enable = false  # Whether to enable the carousel
+    enable = true  # Whether to enable the carousel
     height = 200  # Carousel height (px)
     autoplay = true  # Whether to autoplay
     interval = 5000  # Autoplay interval (milliseconds)
@@ -275,7 +275,7 @@ hasCJKLanguage = true  # Enable CJK support to improve Chinese/Japanese/Korean t
 # Author widget settings
     [params.aside.author]
       enableBackground = false  # Whether to enable a background image/color
-      backgroundImage = ""  # Background image URL (leave empty to hide the background image)
+      backgroundImage = "/img/bj.jpg"  # Background image URL (leave empty to hide the background image)
       backgroundColor = ""  # Background color (leave empty to disable background color; supports gradients, for example: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)")
       backgroundSize = "cover"  # Background image size: cover | contain | auto
       backgroundPosition = "center"  # Background image position: center | top | bottom | left | right
@@ -288,7 +288,7 @@ hasCJKLanguage = true  # Enable CJK support to improve Chinese/Japanese/Korean t
 # Announcement widget settings
     [params.aside.announcement]
       enableBackground = false  # Whether to enable a background image/color
-      backgroundImage = ""  # Background image URL (leave empty to hide the background image)
+      backgroundImage = "/img/bj.jpg"  # Background image URL (leave empty to hide the background image)
       backgroundColor = ""  # Background color (leave empty to disable background color; supports gradients, for example: "linear-gradient(135deg, #ffa502 0%, #ff6348 100%)")
       backgroundSize = "cover"  # Background image size: cover | contain | auto
       backgroundPosition = "center"  # Background image position: center | top | bottom | left | right
@@ -302,7 +302,7 @@ hasCJKLanguage = true  # Enable CJK support to improve Chinese/Japanese/Korean t
     [params.aside.lifeTime]
       title = "Life Countdown"  # Widget title
       enableBackground = false  # Whether to enable a background image/color
-      backgroundImage = ""  # Background image URL (leave empty to hide the background image)
+      backgroundImage = "/img/bj.jpg"  # Background image URL (leave empty to hide the background image)
       backgroundColor = ""  # Background color (leave empty to disable background color; supports gradients, for example: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)")
       backgroundSize = "cover"  # Background image size: cover | contain | auto
       backgroundPosition = "center"  # Background image position: center | top | bottom | left | right
@@ -316,7 +316,7 @@ hasCJKLanguage = true  # Enable CJK support to improve Chinese/Japanese/Korean t
     [params.aside.dataStats]
       title = "DataStats"  # Widget title
       enableBackground = false  # Whether to enable a background image/color
-      backgroundImage = ""  # Background image URL (leave empty to hide the background image)
+      backgroundImage = "/img/bj.jpg"  # Background image URL (leave empty to hide the background image)
       backgroundColor = ""  # Background color (leave empty to disable background color; supports gradients, for example: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)")
       backgroundSize = "cover"  # Background image size: cover | contain | auto
       backgroundPosition = "center"  # Background image position: center | top | bottom | left | right
@@ -345,7 +345,7 @@ hasCJKLanguage = true  # Enable CJK support to improve Chinese/Japanese/Korean t
       nsmaoApiKey = ""  # Qingju API key (left blank in the example; configure your own key)
       nsmaoApiUrl = ""  # Qingju API URL (left blank in the example; configure your own URL)
       enableBackground = true  # Whether to enable a background image/color
-      backgroundImage = ""  # Background image URL (leave empty to hide the background image)
+      backgroundImage = "/img/bj.jpg"  # Background image URL (leave empty to hide the background image)
       backgroundColor = ""  # Background color (leave empty to disable background color; supports gradients, for example: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)")
       backgroundSize = "cover"  # Background image size: cover | contain | auto
       backgroundPosition = "center"  # Background image position: center | top | bottom | left | right
@@ -358,13 +358,16 @@ hasCJKLanguage = true  # Enable CJK support to improve Chinese/Japanese/Korean t
 # Random image widget settings
     [params.aside.randomImage]
       title = "Random Image"  # Widget title
-      enabled = false  # Whether to enable the widget
+      enabled = true  # Whether to enable the widget
 # API settings (supports multiple APIs; one is chosen randomly)
-      apis = []
+      apis = [
+        "https://api.example.com/random-image?key=YOUR_API_KEY",
+        "https://other-api.example.com/random-image?key=YOUR_API_KEY"
+      ]
       refreshInterval = 0  # Auto-refresh interval in seconds; 0 disables auto refresh
       showRefreshButton = true  # Whether to show the refresh button
       enableBackground = false  # Whether to enable a background image/color
-      backgroundImage = ""  # Background image URL (leave empty to hide the background image)
+      backgroundImage = "/img/bj.jpg"  # Background image URL (leave empty to hide the background image)
       backgroundColor = ""  # Background color (leave empty to disable background color; supports gradients, for example: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)")
       backgroundSize = "cover"  # Background image size: cover | contain | auto
       backgroundPosition = "center"  # Background image position: center | top | bottom | left | right
@@ -387,7 +390,7 @@ hasCJKLanguage = true  # Enable CJK support to improve Chinese/Japanese/Korean t
       travellingsLink = true  # Whether to show the Travellings link relay
       blogsClubLink = false  # Whether to show the BlogsClub shuttle link
       enableBackground = false  # Whether to enable a background image/color
-      backgroundImage = ""  # Background image URL (leave empty to hide the background image)
+      backgroundImage = "/img/bj.jpg"  # Background image URL (leave empty to hide the background image)
       backgroundColor = ""  # Background color (leave empty to disable background color; supports gradients, for example: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)")
       backgroundSize = "cover"  # Background image size: cover | contain | auto
       backgroundPosition = "center"  # Background image position: center | top | bottom | left | right
@@ -402,7 +405,7 @@ hasCJKLanguage = true  # Enable CJK support to improve Chinese/Japanese/Korean t
       title = "Music"  # Widget title
       enabled = false  # Whether to enable the widget
       enableBackground = true  # Whether to enable a background image/color
-      backgroundImage = ""  # Background image URL (leave empty to hide the background image)
+      backgroundImage = "/img/bj.jpg"  # Background image URL (leave empty to hide the background image)
       backgroundColor = ""  # Background color (leave empty to disable background color; supports gradients, for example: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)")
       backgroundSize = "cover"  # Background image size: cover | contain | auto
       backgroundPosition = "center"  # Background image position: center | top | bottom | left | right
@@ -442,7 +445,7 @@ hasCJKLanguage = true  # Enable CJK support to improve Chinese/Japanese/Korean t
 # Social media widget settings
     [params.aside.social-Media]
       enableBackground = false  # Whether to enable a background image/color
-      backgroundImage = ""  # Background image URL (leave empty to hide the background image)
+      backgroundImage = "/img/bj.jpg"  # Background image URL (leave empty to hide the background image)
       backgroundColor = ""  # Background color (leave empty to disable background color; supports gradients, for example: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)")
       backgroundSize = "cover"  # Background image size: cover | contain | auto
       backgroundPosition = "center"  # Background image position: center | top | bottom | left | right
@@ -461,7 +464,7 @@ hasCJKLanguage = true  # Enable CJK support to improve Chinese/Japanese/Korean t
 # postsettings
     [params.aside.recent-Posts]
       enableBackground = false  # Whether to enable a background image/color
-      backgroundImage = ""  # Background image URL (leave empty to hide the background image)
+      backgroundImage = "/img/bj.jpg"  # Background image URL (leave empty to hide the background image)
       backgroundColor = ""  # Background color (leave empty to disable background color; supports gradients, for example: "linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)")
       backgroundSize = "cover"  # Background image size: cover | contain | auto
       backgroundPosition = "center"  # Background image position: center | top | bottom | left | right
@@ -502,7 +505,7 @@ hasCJKLanguage = true  # Enable CJK support to improve Chinese/Japanese/Korean t
 # Tags widget settings
     [params.aside.tags]
       enableBackground = true  # Whether to enable a background image/color
-      backgroundImage = ""  # Background image URL (leave empty to hide the background image)
+      backgroundImage = "/img/bj.jpg"  # Background image URL (leave empty to hide the background image)
       backgroundColor = ""  # Background color (leave empty to disable background color; supports gradients, for example: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)")
       backgroundSize = "cover"  # Background image size: cover | contain | auto
       backgroundPosition = "center"  # Background image position: center | top | bottom | left | right
@@ -515,7 +518,7 @@ hasCJKLanguage = true  # Enable CJK support to improve Chinese/Japanese/Korean t
 # Categories widget settings
     [params.aside.categories]
       enableBackground = true  # Whether to enable a background image/color
-      backgroundImage = ""  # Background image URL (leave empty to hide the background image)
+      backgroundImage = "/img/bj.jpg"  # Background image URL (leave empty to hide the background image)
       backgroundColor = ""  # Background color (leave empty to disable background color; supports gradients, for example: "linear-gradient(135deg, #ff8a65 0%, #fee140 100%)")
       backgroundSize = "cover"  # Background image size: cover | contain | auto
       backgroundPosition = "center"  # Background image position: center | top | bottom | left | right
@@ -528,7 +531,7 @@ hasCJKLanguage = true  # Enable CJK support to improve Chinese/Japanese/Korean t
 # Advertisement widget settings
     [params.aside.advertisement]
       enableBackground = true  # Whether to enable a background image/color
-      backgroundImage = ""  # Background image URL (leave empty to hide the background image)
+      backgroundImage = "/img/bj.jpg"  # Background image URL (leave empty to hide the background image)
       backgroundColor = ""  # Background color (leave empty to disable background color; supports gradients, for example: "linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%)")
       backgroundSize = "cover"  # Background image size: cover | contain | auto
       backgroundPosition = "center"  # Background image position: center | top | bottom | left | right
@@ -541,7 +544,7 @@ hasCJKLanguage = true  # Enable CJK support to improve Chinese/Japanese/Korean t
 # Popular posts widget settings
     [params.aside.popular-Posts]
       enableBackground = false  # Whether to enable a background image/color
-      backgroundImage = ""  # Background image URL (leave empty to hide the background image)
+      backgroundImage = "/img/bj.jpg"  # Background image URL (leave empty to hide the background image)
       backgroundColor = ""  # Background color (leave empty to disable background color; supports gradients, for example: "linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%)")
       backgroundSize = "cover"  # Background image size: cover | contain | auto
       backgroundPosition = "center"  # Background image position: center | top | bottom | left | right
@@ -558,7 +561,7 @@ hasCJKLanguage = true  # Enable CJK support to improve Chinese/Japanese/Korean t
       
 # backgroundsettings
       enableBackground = false  # Whether to enable a background image/color
-      backgroundImage = ""  # Background image URL (leave empty to hide the background image)
+      backgroundImage = "/img/bj.jpg"  # Background image URL (leave empty to hide the background image)
       backgroundColor = ""  # Background color (leave empty to disable background color; supports gradients, for example: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)")
       backgroundSize = "cover"  # Background image size: cover | contain | auto
       backgroundPosition = "center"  # Background image position: center | top | bottom | left | right
@@ -577,7 +580,7 @@ hasCJKLanguage = true  # Enable CJK support to improve Chinese/Japanese/Korean t
       
 # backgroundsettings
       enableBackground = false  # Whether to enable a background image/color
-      backgroundImage = ""  # Background image URL (leave empty to hide the background image)
+      backgroundImage = "/img/bj.jpg"  # Background image URL (leave empty to hide the background image)
       backgroundColor = ""  # Background color (leave empty to disable background color; supports gradients, for example: "linear-gradient(135deg, #a8e063 0%, #56ab2f 100%)")
       backgroundSize = "cover"  # Background image size: cover | contain | auto
       backgroundPosition = "center"  # Background image position: center | top | bottom | left | right
@@ -595,7 +598,7 @@ hasCJKLanguage = true  # Enable CJK support to improve Chinese/Japanese/Korean t
       
 # backgroundsettings
       enableBackground = false  # Whether to enable a background image/color
-      backgroundImage = ""  # Background image URL (leave empty to hide the background image)
+      backgroundImage = "/img/bj.jpg"  # Background image URL (leave empty to hide the background image)
       backgroundColor = ""  # Background color (leave empty to disable background color; supports gradients, for example: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)")
       backgroundSize = "cover"  # Background image size: cover | contain | auto
       backgroundPosition = "center"  # Background image position: center | top | bottom | left | right
@@ -634,18 +637,18 @@ hasCJKLanguage = true  # Enable CJK support to improve Chinese/Japanese/Korean t
 
 # ===== Advertisement Settings =====
   [params.advertisement]
-    enable = false  # Whether to enable
+    enable = true  # Whether to enable
     title = "Recommended Product"  # title
     description = "Product description: ad slot demo"  # Advertisement description
-    image = ""  # URL (example, realURL)
-    link = ""  # link (example, reallink)
+    image = "https://example.com/images/advertisement.jpg"  # URL (example, realURL)
+    link = "https://example.com/product"  # link (example, reallink)
 
 # ===== Announcement Settings =====
   [params.announcement]
     enable = true  # Whether to enable
     important = false  # (show)
-    title = "Site Notice"  # title
-    content = "Blog is still being tested before public release. Some pages and layouts may change."  # content
+    title = "Demius Theme Notice"  # title
+    content = "The Demius theme demo site is running. Deployment notes are examples; configure them for your own needs."  # content
     date = "2025-10-26"  # Announcement date
     link = false  # Disable the theme default announcement link
 # ===== Contact Information Settings =====
@@ -656,15 +659,22 @@ hasCJKLanguage = true  # Enable CJK support to improve Chinese/Japanese/Korean t
   [params.social]
 # link
     links = [
+      { name = "GitHub", icon = "fab fa-github", url = "https://github.com/your-account", color = "#333333" },
       { name = "Email", icon = "fas fa-envelope", url = "mailto:2507ndquang@gmail.com", color = "#333333" },
       { name = "RSS", icon = "fas fa-rss", url = "/index.xml", color = "#333333" }
     ]
 
 # customcontent
     [params.social.custom]
-      enable = false  # Whether to enablecustomcontent
-      title = ""  # customcontenttitle
-      content = ""
+      enable = true  # Whether to enablecustomcontent
+      title = "Recommended Reading"  # customcontenttitle
+      content = """
+      <div class="custom-share-content">
+        <a href="https://example.com" target="_blank">
+          <img src="/img/bj.jpg" alt="Recommended Reading" class="share-qrcode" style="margin-top: 0.5rem;">
+        </a>
+      </div>
+      """
 
 # ===== Background Image Settings =====
   [params.background]
@@ -770,8 +780,8 @@ hasCJKLanguage = true  # Enable CJK support to improve Chinese/Japanese/Korean t
 
 # Artalk settings (https://artalk.js.org)
 [params.comment.artalk]
-  server = ""  # Artalk URL
-  site = ""  # ( Artalk )
+  server = "https://artalk.example.com"  # Artalk URL
+  site = "demo-site"  # ( Artalk )
   placeholder = "说点什么吧~"  # Comment box placeholder text
   darkMode = true  # Whether to enablemode
   locale = "zh-CN"  # Artalk UI locale
@@ -944,7 +954,7 @@ hasCJKLanguage = true  # Enable CJK support to improve Chinese/Japanese/Korean t
 
 # ===== Popup Announcement Settings =====
 [params.popup]
-  enable = false  # Whether to enablefeature
+  enable = true  # Whether to enablefeature
   zIndex = 10000  # ()
 
 # ===== Top Announcement Bar Settings =====
@@ -969,8 +979,8 @@ hasCJKLanguage = true  # Enable CJK support to improve Chinese/Japanese/Korean t
     showAvatar = true  # show
     showTime = true  # showtime
     cacheDuration = 1800000  # time(, 30=1800000)
-    clickable = false  # redirectNotespage (true=, false=)
-    shuoshuoPageUrl = ""  # NotespageURL (redirect)
+    clickable = true  # redirectNotespage (true=, false=)
+    shuoshuoPageUrl = "/shuoshuo/"  # NotespageURL (redirect)
 
 # ===== Post Link Card And Redirect Settings =====
 [params.linkCard]
