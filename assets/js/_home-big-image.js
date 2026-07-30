@@ -261,11 +261,12 @@ function initMode2() {
     const scrollArrow = document.querySelector('.home-big-image-scroll-arrow');
     
     if (!bigImageSection || !homeContent) return;
+
+    const isHomePage = isCurrentHomePage();
     
     // Checkpage (URL)
-    const isPaginationPage = window.location.pathname.includes('/page/') || 
-                             (window.location.pathname !== '/' && window.location.pathname !== '/index.html');
-    const isFirstHomePage = window.location.pathname === '/' || window.location.pathname === '/index.html';
+    const isPaginationPage = window.location.pathname.includes('/page/') || !isHomePage;
+    const isFirstHomePage = isHomePage && !isPaginationPage;
     
     // Checkcontent (sessionStoragestate)
     const hasSwitched = !isFirstHomePage && sessionStorage.getItem('homeBigImageSwitched') === 'true';
@@ -394,6 +395,33 @@ function initMode2() {
 
 function isMode2AdvanceKey(e) {
     return e.code === 'Space' || e.key === ' ' || e.key === 'Spacebar' || e.key === 'Enter';
+}
+
+function isCurrentHomePage() {
+    if (window.siteConfig && window.siteConfig.currentPage && window.siteConfig.currentPage.kind === 'home') {
+        return true;
+    }
+
+    const path = getSiteRelativePath();
+    return path === '/' ||
+           path === '/index.html' ||
+           Boolean(document.getElementById('homeBigImageMode1') || document.getElementById('homeBigImageMode2'));
+}
+
+function getSiteRelativePath() {
+    const path = normalizeSitePath(window.location.pathname);
+    const basePath = normalizeSitePath(window.siteConfig && window.siteConfig.siteBasePath);
+
+    if (basePath !== '/' && (path === basePath || path.startsWith(basePath + '/'))) {
+        return normalizeSitePath(path.slice(basePath.length));
+    }
+
+    return path;
+}
+
+function normalizeSitePath(path) {
+    const normalized = `/${String(path || '').replace(/^\/+/, '')}`.replace(/\/+$/, '');
+    return normalized || '/';
 }
 
 function shouldIgnoreMode2Key(e) {

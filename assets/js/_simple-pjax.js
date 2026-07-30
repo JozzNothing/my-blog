@@ -240,11 +240,14 @@
   // site.demius.tech',
   function reinitializePage() {
     // Reinitializepage
-    const currentPath = window.location.pathname;
-    const isHomePage = currentPath === '/' || 
+    const currentPath = getSiteRelativePath();
+    const hasHomeBigImage = Boolean(document.getElementById('homeBigImageMode1') || document.getElementById('homeBigImageMode2'));
+    const isPaginationPage = hasPathSegmentPrefix(currentPath, 'page');
+    const isHomePage = hasHomeBigImage ||
+                       currentPath === '/' ||
                        currentPath === '/index.html' ||
-                       currentPath.startsWith('/page/');
-    const isPostPage = currentPath.startsWith('/posts/');
+                       isPaginationPage;
+    const isPostPage = hasPathSegmentPrefix(currentPath, 'posts');
     
     // Updatebodyclass (PJAXUpdatebodytags)
     document.body.classList.remove('home', 'single-post');
@@ -448,7 +451,8 @@
       
       
       // isHomePage
-      const isFirstPage = window.location.pathname === '/' || window.location.pathname === '/index.html';
+      const isFirstPage = !isPaginationPage &&
+                          (hasHomeBigImage || currentPath === '/' || currentPath === '/index.html');
       if (isFirstPage) {
         // first pagestate
         sessionStorage.setItem('pjaxToHomePage', 'true');
@@ -475,6 +479,26 @@
         sessionStorage.removeItem('pjaxToHomePage');
       }, 100);
     }
+  }
+
+  function getSiteRelativePath() {
+    const path = normalizeSitePath(window.location.pathname);
+    const basePath = normalizeSitePath(window.siteConfig && window.siteConfig.siteBasePath);
+
+    if (basePath !== '/' && (path === basePath || path.startsWith(basePath + '/'))) {
+      return normalizeSitePath(path.slice(basePath.length));
+    }
+
+    return path;
+  }
+
+  function normalizeSitePath(path) {
+    const normalized = `/${String(path || '').replace(/^\/+/, '')}`.replace(/\/+$/, '');
+    return normalized || '/';
+  }
+
+  function hasPathSegmentPrefix(path, segment) {
+    return path === `/${segment}` || path.startsWith(`/${segment}/`);
   }
 
   // PJAX

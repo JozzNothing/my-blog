@@ -184,6 +184,7 @@
     <script>
       window.siteConfig = {
         pjaxEnabled: '{{ .Site.Params.pjax }}',
+        siteBasePath: '{{ (urls.Parse .Site.BaseURL).Path | default "/" }}',
         artalkServer: '{{ .Site.Params.comment.artalk.server }}',
         artalkSite: '{{ .Site.Params.comment.artalk.site }}',
         {{/* Pinned badge icon and text color settings. */}}
@@ -431,6 +432,7 @@
           siteBackgroundOpacity: '{{ .Site.Params.background.site.opacity | default "80" }}',
           {{/* Mobile table-of-contents popup mode setting. */}}
           mobileTocPopupMode: '{{ .Site.Params.aside.toc.mobilePopupMode | default "sidebar" }}',
+          siteBasePath: '{{ (urls.Parse .Site.BaseURL).Path | default "/" }}',
           effectMode: '{{ .Site.Params.background.effect_mode | default "glass" }}',
           solidColor: '{{ .Site.Params.background.solid_color | default "#4fc3f7" }}',
           // Home hero image settings.
