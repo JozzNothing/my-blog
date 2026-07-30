@@ -1,0 +1,133 @@
+/* ===== posttransparentbackgroundstyles ===== */
+
+/* transparent, posttransparentfrosted glass */
+.home-posts-transparent .post-card {
+  background: rgba(255, 255, 255, 0.1) !important;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  transition: background 0.3s ease, backdrop-filter 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* dark modetransparent */
+[data-theme="dark"] .home-posts-transparent .post-card {
+  background: rgba(0, 0, 0, 0.3) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+/* transparenthover */
+.home-posts-transparent .post-card:hover {
+  background: rgba(255, 255, 255, 0.15) !important;
+  box-shadow: 
+    0 10px 30px rgba(0, 0, 0, 0.15),
+    0 2px 6px rgba(0, 0, 0, 0.1);
+  border-color: var(--accent);
+}
+
+[data-theme="dark"] .home-posts-transparent .post-card:hover {
+  background: rgba(0, 0, 0, 0.4) !important;
+  box-shadow: 
+    0 10px 30px rgba(0, 0, 0, 0.4),
+    0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+/* transparentstyles */
+.home-posts-transparent .post-card-pinned {
+  background: rgba(255, 255, 255, 0.15) !important;
+  border-color: var(--accent-primary);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+[data-theme="dark"] .home-posts-transparent .post-card-pinned {
+  background: rgba(0, 0, 0, 0.4) !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+.home-posts-transparent .post-card-pinned:hover {
+  background: rgba(255, 255, 255, 0.2) !important;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.2);
+}
+
+[data-theme="dark"] .home-posts-transparent .post-card-pinned:hover {
+  background: rgba(0, 0, 0, 0.5) !important;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+}
+
+/* transparentpost */
+.home-posts-transparent .post-info {
+  position: relative;
+  z-index: 1;
+}
+
+/* transparenttagsstyles (styles, transparent) */
+.home-posts-transparent .post-tags {
+  border-top-color: rgba(255, 255, 255, 0.2);
+}
+
+[data-theme="dark"] .home-posts-transparent .post-tags {
+  border-top-color: rgba(255, 255, 255, 0.1);
+}
+
+/* transparentcovercontainer (styles) */
+.home-posts-transparent .post-cover {
+  position: relative;
+  z-index: 1;
+}
+
+/* ===== transparentstyles (transparent, background, , border) ===== */
+
+/* transparent, Removebackground, border */
+.home-posts-transparent-full .post-card {
+  background: transparent !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+/* transparenthover (bordershadow) */
+.home-posts-transparent-full .post-card:hover {
+  background: transparent !important;
+  box-shadow: 
+    0 10px 30px rgba(0, 0, 0, 0.08),
+    0 2px 6px rgba(0, 0, 0, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+[data-theme="dark"] .home-posts-transparent-full .post-card:hover {
+  border-color: rgba(255, 255, 255, 0.05);
+  box-shadow: 
+    0 10px 30px rgba(0, 0, 0, 0.2),
+    0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* transparentstyles (bordershadow) */
+.home-posts-transparent-full .post-card-pinned {
+  background: transparent !important;
+  border: 1px solid var(--accent-primary);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+[data-theme="dark"] .home-posts-transparent-full .post-card-pinned {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.home-posts-transparent-full .post-card-pinned:hover {
+  background: transparent !important;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12);
+}
+
+[data-theme="dark"] .home-posts-transparent-full .post-card-pinned:hover {
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.3);
+}
+
+/* transparenttagsstyles (border) */
+.home-posts-transparent-full .post-tags {
+  border-top-color: rgba(255, 255, 255, 0.2);
+}
+
+[data-theme="dark"] .home-posts-transparent-full .post-tags {
+  border-top-color: rgba(255, 255, 255, 0.1);
+}

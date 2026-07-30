@@ -1,0 +1,64 @@
+/* ===== styles ===== */
+
+.color-text {
+  display: inline;
+  transition: opacity 0.2s ease;
+}
+
+/* background */
+.color-text:not([style*="color"]) {
+  color: inherit;
+}
+
+/* , */
+.color-text strong,
+.color-text b {
+  font-weight: bold;
+}
+
+.color-text em,
+.color-text i {
+  font-style: italic;
+}
+
+.color-text code {
+  padding: 0.2em 0.4em;
+  background: rgba(0, 0, 0, 0.05);
+  border-radius: 3px;
+  font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+  font-size: 0.9em;
+}
+
+/* dark modecodebackground */
+@media (prefers-color-scheme: dark) {
+  .color-text code {
+    background: rgba(255, 255, 255, 0.1);
+  }
+}
+
+/* linkstyles */
+.color-text a {
+  text-decoration: underline;
+  transition: opacity 0.2s ease;
+}
+
+.color-text a:hover {
+  opacity: 0.8;
+}
+
+/* Source comment translated from the original theme */
+.color-text {
+  line-height: inherit;
+}
+
+/* () */
+.color-text p {
+  margin: 0;
+  display: inline;
+}
+
+/* Source comment translated from the original theme */
+.color-text .color-text {
+  display: inline;
+}
+

@@ -1,0 +1,56 @@
+.site-wrap {
+    display: grid;
+    grid-template-columns: var(--aside-width) 1fr var(--aside-width);
+    gap: var(--gap);
+    max-width: calc(var(--main-width) + var(--aside-width)*2 + var(--gap)*2);
+    margin: 2rem auto; padding: 0 var(--gap);
+  }
+  .site-aside-left,
+  .site-aside-right { position: sticky; top: 2rem; height: fit-content; }
+  .site-main { min-width: 0; }
+
+/* sidebarhidestate */
+/* layoutRemovesidebar, sidebarposition */
+body.sidebar-hidden .site-aside-left,
+body.sidebar-hidden .site-aside-right {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  position: absolute !important;
+  width: 0 !important;
+  height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  pointer-events: none !important;
+  z-index: -1 !important;
+}
+
+body.sidebar-hidden .site-wrap {
+  grid-template-columns: 1fr !important;
+  max-width: var(--main-width) !important;
+}
+
+/* , */
+/* sidebarhide, sidebarposition */
+/* Addanimation, layout */
+body.sidebar-hidden .site-wrap {
+  transition: grid-template-columns 0.3s ease, max-width 0.3s ease !important;
+}
+
+body.sidebar-hidden .site-main {
+  grid-column: 1 !important;
+  transition: grid-column 0.3s ease !important;
+}
+
+/* responsive - mobilesidebarhide */
+@media (max-width: 1023px) {
+  body.sidebar-hidden .site-aside-left,
+  body.sidebar-hidden .site-aside-right {
+    display: block;
+  }
+  
+  body.sidebar-hidden .site-wrap {
+    grid-template-columns: 1fr;
+  }
+}

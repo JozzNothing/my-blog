@@ -1,0 +1,35 @@
+<!-- main slot: content -->
+<div class="site-wrap">
+    <!-- left slot: settings left Render -->
+    {{ if .Site.Params.aside.left }}
+      <aside class="site-aside-left">
+        {{ $currentPage := . }}
+        {{ range .Site.Params.aside.left }}
+          {{ if or (eq . "toc") (eq . "related-Posts") }}
+            {{ partial (printf "aside/widgets/%s.html" .) $currentPage }}
+          {{ else }}
+            {{ partialCached (printf "aside/widgets/%s.html" .) $ }}
+          {{ end }}
+        {{ end }}
+      </aside>
+    {{ end }}
+  
+    <!-- main slot: content -->
+    <main class="site-main">
+      {{ block "content" . }}{{ end }}
+    </main>
+  
+    <!-- right slot: -->
+    {{ if .Site.Params.aside.right }}
+      <aside class="site-aside-right">
+        {{ $currentPage := . }}
+        {{ range .Site.Params.aside.right }}
+          {{ if or (eq . "toc") (eq . "related-Posts") }}
+            {{ partial (printf "aside/widgets/%s.html" .) $currentPage }}
+          {{ else }}
+            {{ partialCached (printf "aside/widgets/%s.html" .) $ }}
+          {{ end }}
+        {{ end }}
+      </aside>
+    {{ end }}
+  </div>

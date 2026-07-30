@@ -1,0 +1,6 @@
+{{ if and site.Params.comment.enable (eq site.Params.comment.system "artalk") }}
+  <!-- commentscontainer (Artalkheadload, InitializePJAX) -->
+  <div id="artalk-comment" style="margin:2rem 0; border: 1px dashed var(--border-color, #ccc); padding: 20px; min-height: 200px;">
+    <p style="text-align: center; color: var(--text-muted, #666); margin: 0;">CommentsLoading...</p>
+  </div>
+{{ end }}

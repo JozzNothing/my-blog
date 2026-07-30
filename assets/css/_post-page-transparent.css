@@ -1,0 +1,252 @@
+/* ===== posttransparentbackgroundstyles ===== */
+
+/* transparent, postcontainertransparentfrosted glass */
+.post-page-transparent {
+  background: rgba(255, 255, 255, 0.1) !important;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  transition: background 0.3s ease, backdrop-filter 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* dark modetransparent */
+[data-theme="dark"] .post-page-transparent {
+  background: rgba(0, 0, 0, 0.3) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+/* transparentpostheader */
+.post-page-transparent .post-header {
+  position: relative;
+  z-index: 1;
+}
+
+/* transparentpostdata */
+.post-page-transparent .post-meta {
+  border-top-color: rgba(255, 255, 255, 0.2);
+}
+
+[data-theme="dark"] .post-page-transparent .post-meta {
+  border-top-color: rgba(255, 255, 255, 0.1);
+}
+
+/* transparentcovercontainer */
+.post-page-transparent .post-cover {
+  position: relative;
+  z-index: 1;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+/* transparentpostcontent */
+.post-page-transparent .post-content {
+  position: relative;
+  z-index: 1;
+}
+
+/* transparenttags */
+.post-page-transparent .post-tags-simple {
+  position: relative;
+  z-index: 1;
+}
+
+.post-page-transparent .tags-divider-top,
+.post-page-transparent .tags-divider-bottom {
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+[data-theme="dark"] .post-page-transparent .tags-divider-top,
+[data-theme="dark"] .post-page-transparent .tags-divider-bottom {
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+/* transparentpost */
+.post-page-transparent .post-actions-container {
+  position: relative;
+  z-index: 1;
+}
+
+/* transparent */
+.post-page-transparent .post-copyright {
+  position: relative;
+  z-index: 1;
+  border-top-color: rgba(255, 255, 255, 0.2);
+}
+
+[data-theme="dark"] .post-page-transparent .post-copyright {
+  border-top-color: rgba(255, 255, 255, 0.1);
+}
+
+/* transparent */
+.post-page-transparent .post-pager {
+  position: relative;
+  z-index: 1;
+}
+
+/* transparentcomments (styles, border) */
+.post-page-transparent #artalk-comment {
+  border-color: rgba(255, 255, 255, 0.2) !important;
+  background: rgba(255, 255, 255, 0.05) !important;
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+}
+
+[data-theme="dark"] .post-page-transparent #artalk-comment {
+  border-color: rgba(255, 255, 255, 0.1) !important;
+  background: rgba(0, 0, 0, 0.2) !important;
+}
+
+/* transparentcode blockcontainer */
+.post-page-transparent .code-container {
+  background: rgba(0, 0, 0, 0.1);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+[data-theme="dark"] .post-page-transparent .code-container {
+  background: rgba(0, 0, 0, 0.3);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+/* transparentcode blockheader */
+.post-page-transparent .code-header {
+  background: rgba(0, 0, 0, 0.15);
+  border-bottom-color: rgba(255, 255, 255, 0.2);
+}
+
+[data-theme="dark"] .post-page-transparent .code-header {
+  background: rgba(0, 0, 0, 0.4);
+  border-bottom-color: rgba(255, 255, 255, 0.1);
+}
+
+/* transparent */
+.post-page-transparent .post-content blockquote {
+  background: rgba(255, 255, 255, 0.05);
+  border-left-color: var(--accent);
+}
+
+[data-theme="dark"] .post-page-transparent .post-content blockquote {
+  background: rgba(0, 0, 0, 0.2);
+}
+
+/* transparentcode */
+.post-page-transparent .post-content :not(pre) > code {
+  background: rgba(0, 0, 0, 0.1);
+}
+
+[data-theme="dark"] .post-page-transparent .post-content :not(pre) > code {
+  background: rgba(0, 0, 0, 0.3);
+}
+
+/* transparentcode block */
+.post-page-transparent .post-content pre {
+  background: rgba(0, 0, 0, 0.15);
+}
+
+[data-theme="dark"] .post-page-transparent .post-content pre {
+  background: rgba(0, 0, 0, 0.4);
+}
+
+/* ===== transparentstyles (transparent, background, , border) ===== */
+
+/* transparent, Removebackground, border */
+.post-page-transparent-full {
+  background: transparent !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+/* transparentcomments (transparentbackground) */
+.post-page-transparent-full #artalk-comment {
+  border-color: rgba(255, 255, 255, 0.2) !important;
+  background: rgba(255, 255, 255, 0.05) !important;
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+}
+
+[data-theme="dark"] .post-page-transparent-full #artalk-comment {
+  border-color: rgba(255, 255, 255, 0.1) !important;
+  background: rgba(0, 0, 0, 0.2) !important;
+}
+
+/* transparentcode blockcontainer (background) */
+.post-page-transparent-full .code-container {
+  background: rgba(0, 0, 0, 0.1);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+[data-theme="dark"] .post-page-transparent-full .code-container {
+  background: rgba(0, 0, 0, 0.3);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+/* transparentcode blockheader */
+.post-page-transparent-full .code-header {
+  background: rgba(0, 0, 0, 0.15);
+  border-bottom-color: rgba(255, 255, 255, 0.2);
+}
+
+[data-theme="dark"] .post-page-transparent-full .code-header {
+  background: rgba(0, 0, 0, 0.4);
+  border-bottom-color: rgba(255, 255, 255, 0.1);
+}
+
+/* transparent (background) */
+.post-page-transparent-full .post-content blockquote {
+  background: rgba(255, 255, 255, 0.05);
+  border-left-color: var(--accent);
+}
+
+[data-theme="dark"] .post-page-transparent-full .post-content blockquote {
+  background: rgba(0, 0, 0, 0.2);
+}
+
+/* transparentcode (background) */
+.post-page-transparent-full .post-content :not(pre) > code {
+  background: rgba(0, 0, 0, 0.1);
+}
+
+[data-theme="dark"] .post-page-transparent-full .post-content :not(pre) > code {
+  background: rgba(0, 0, 0, 0.3);
+}
+
+/* transparentcode block (background) */
+.post-page-transparent-full .post-content pre {
+  background: rgba(0, 0, 0, 0.15);
+}
+
+[data-theme="dark"] .post-page-transparent-full .post-content pre {
+  background: rgba(0, 0, 0, 0.4);
+}
+
+/* transparentdataborder (border) */
+.post-page-transparent-full .post-meta {
+  border-top-color: rgba(255, 255, 255, 0.2);
+}
+
+[data-theme="dark"] .post-page-transparent-full .post-meta {
+  border-top-color: rgba(255, 255, 255, 0.1);
+}
+
+/* transparenttagsborder (border) */
+.post-page-transparent-full .tags-divider-top,
+.post-page-transparent-full .tags-divider-bottom {
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+[data-theme="dark"] .post-page-transparent-full .tags-divider-top,
+[data-theme="dark"] .post-page-transparent-full .tags-divider-bottom {
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+/* transparentborder (border) */
+.post-page-transparent-full .post-copyright {
+  border-top-color: rgba(255, 255, 255, 0.2);
+}
+
+[data-theme="dark"] .post-page-transparent-full .post-copyright {
+  border-top-color: rgba(255, 255, 255, 0.1);
+}

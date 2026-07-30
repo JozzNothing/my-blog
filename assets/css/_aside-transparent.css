@@ -1,0 +1,94 @@
+/* ===== sidebarcomponenttransparentbackgroundstyles ===== */
+
+/* transparent: componentsidebarcontainer, border/shadow */
+/* : componentSetbackground (enableBackground), backgroundstyles */
+.aside-transparent .aside-card:not([class*="-card-with-bg"]) {
+  position: relative;
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0;
+  box-shadow: none !important;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  margin: 0;
+  padding: 0 0 1rem;
+}
+
+/* transparent: component (backgroundcomponent) */
+.aside-transparent .aside-card:not(:last-child) {
+  margin-bottom: 1rem;
+}
+
+.aside-transparent .aside-card:not(:last-child)::after {
+  content: "";
+  display: block;
+  margin-top: 1rem;
+  border-bottom: 1px dashed color-mix(in srgb, var(--fg) 28%, transparent);
+}
+
+/* transparent, componentSetbackground (enableBackground), componentbackgroundstyles */
+.aside-transparent .aside-card[class*="-card-with-bg"] {
+  /* componentbackground, transparent */
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+/* transparentcontainer */
+.aside-transparent.aside-unified {
+  background: rgba(255, 255, 255, 0.1) !important;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  transition: background 0.3s ease, backdrop-filter 0.3s ease;
+}
+
+[data-theme="dark"] .aside-transparent.aside-unified {
+  background: rgba(0, 0, 0, 0.3) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* transparent (transparent, transparent) */
+.aside-transparent.aside-unified .aside-card {
+  background: transparent !important;
+  border: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow: none;
+}
+
+/* : border */
+.aside-transparent .hitokoto-card {
+  margin-bottom: 0;
+}
+
+.aside-transparent .hitokoto-content {
+  padding: 0.25rem 0 0;
+}
+
+.aside-transparent .hitokoto-from {
+  border-top: none;
+  margin-top: 0.35rem;
+  padding-top: 0;
+  opacity: 0.85;
+}
+
+/* randomimage: image, container */
+.aside-transparent .random-image-card {
+  margin-bottom: 0;
+}
+
+.aside-transparent .random-image-content {
+  padding: 0.25rem 0 0;
+}
+
+.aside-transparent .random-image-container {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  margin-bottom: 0.6rem;
+}
+
+.aside-transparent .random-image {
+  border-radius: 8px;
+}
+

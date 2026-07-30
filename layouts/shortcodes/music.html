@@ -1,0 +1,52 @@
+{{- /* music player Shortcode ( MetingJS) : {{< music server="" type="" id="ID" >}} (server): - netease: - tencent: QQ - kugou: - xiami: - baidu: (type): - song: - playlist: list - album: - search: search - artist: : - server: () - type: () - id: ID () - api: customAPI () - autoplay: (true/false, defaultfalse) - theme: color (default #2980b9) - loop: (all/one/none, defaultall) - order: (list/random, defaultlist) - volume: (0-1, default0.7) - lrcType: (0/1/3, default0) - listFolded: list (true/false, defaultfalse) - listMaxHeight: listheight (default340px) - fixed: (true/false, defaultfalse) - mini: (true/false, defaultfalse) : {{< music server="netease" type="song" id="1234567" >}} {{< music server="tencent" type="playlist" id="456789" >}} {{< music server="kugou" type="album" id="abc123" >}} {{< music server="netease" type="search" id="" >}} {{< music server="netease" type="artist" id="123" autoplay="true" theme="#ff0000" >}} list (local): {{< music name="" artist="" url="/music/song.mp3" cover="/img/cover.jpg" fixed="true" >}} */ -}}
+
+{{- /* Checklocal */ -}}
+{{- $isLocal := and (.Get "name") (.Get "url") -}}
+
+{{- if $isLocal -}}
+  {{- /* local */ -}}
+  <meting-js
+    name="{{ .Get "name" | default "Unknown" }}"
+    artist="{{ .Get "artist" | default "Unknown" }}"
+    url="{{ .Get "url" }}"
+    {{- if .Get "cover" }} cover="{{ .Get "cover" }}"{{ end }}
+    {{- if .Get "lrc" }} lrc="{{ .Get "lrc" }}"{{ end }}
+    {{- if .Get "fixed" }} fixed="{{ .Get "fixed" }}"{{ end }}
+    {{- if .Get "mini" }} mini="{{ .Get "mini" }}"{{ end }}
+    {{- if .Get "autoplay" }} autoplay="{{ .Get "autoplay" }}"{{ end }}
+    {{- if .Get "theme" }} theme="{{ .Get "theme" }}"{{ end }}
+    {{- if .Get "loop" }} loop="{{ .Get "loop" }}"{{ end }}
+    {{- if .Get "order" }} order="{{ .Get "order" }}"{{ end }}
+    {{- if .Get "volume" }} volume="{{ .Get "volume" }}"{{ end }}
+    {{- if .Get "lrcType" }} lrc-type="{{ .Get "lrcType" }}"{{ end }}
+    {{- if .Get "listFolded" }} list-folded="{{ .Get "listFolded" }}"{{ end }}
+    {{- if .Get "listMaxHeight" }} list-max-height="{{ .Get "listMaxHeight" }}"{{ end }}
+    {{- if .Get "storageName" }} storage-name="{{ .Get "storageName" }}"{{ end }}>
+    {{- if .Get "lrc" -}}
+    <pre hidden>{{ .Get "lrc" | safeHTML }}</pre>
+    {{- end -}}
+  </meting-js>
+{{- else -}}
+  {{- /* MetingJS */ -}}
+  <meting-js
+    {{- if .Get "server" }} server="{{ .Get "server" }}"{{ end }}
+    {{- if .Get "type" }} type="{{ .Get "type" }}"{{ end }}
+    {{- if .Get "id" }} id="{{ .Get "id" }}"{{ end }}
+    {{- if .Get "api" }} api="{{ .Get "api" }}"{{ else if site.Params.music.metingApi }} api="{{ site.Params.music.metingApi }}"{{ end }}
+    {{- if .Get "auto" }} auto="{{ .Get "auto" }}"{{ end }}
+    {{- if .Get "fixed" }} fixed="{{ .Get "fixed" }}"{{ end }}
+    {{- if .Get "mini" }} mini="{{ .Get "mini" }}"{{ end }}
+    {{- if .Get "autoplay" }} autoplay="{{ .Get "autoplay" }}"{{ end }}
+    {{- if .Get "theme" }} theme="{{ .Get "theme" }}"{{ end }}
+    {{- if .Get "loop" }} loop="{{ .Get "loop" }}"{{ end }}
+    {{- if .Get "order" }} order="{{ .Get "order" }}"{{ end }}
+    {{- if .Get "volume" }} volume="{{ .Get "volume" }}"{{ end }}
+    {{- if .Get "lrcType" }} lrc-type="{{ .Get "lrcType" }}"{{ end }}
+    {{- if .Get "listFolded" }} list-folded="{{ .Get "listFolded" }}"{{ end }}
+    {{- if .Get "listMaxHeight" }} list-max-height="{{ .Get "listMaxHeight" }}"{{ end }}
+    {{- if .Get "mutex" }} mutex="{{ .Get "mutex" }}"{{ end }}
+    {{- if .Get "preload" }} preload="{{ .Get "preload" }}"{{ end }}
+    {{- if .Get "storageName" }} storage-name="{{ .Get "storageName" }}"{{ end }}>
+  </meting-js>
+{{- end -}}
+

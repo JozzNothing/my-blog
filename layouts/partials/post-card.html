@@ -1,0 +1,44 @@
+{{ $hidePostImageBanners := site.Params.images.hidePostImageBanners }}
+
+<article class="post-card{{ if .Params.pinned }} post-card-pinned{{ end }}{{ if $hidePostImageBanners }} post-card-no-cover{{ end }}">
+  {{ if .Params.pinned }}
+  <div class="post-pinned-badge">
+    <i class="fas fa-thumbtack"></i>
+    <span>Pinned</span>
+  </div>
+  {{ end }}
+
+  {{ if not $hidePostImageBanners }}
+    {{ $defaultCover := site.Params.images.defaultCover | default "/img/default-cover.jpg" }}
+    {{ $cover := .Params.cover | default $defaultCover }}
+    <div class="post-cover">
+      <img src="{{ $cover | relURL }}" alt="{{ .Title }}" loading="lazy" onerror="this.src='{{ $defaultCover }}'">
+    </div>
+  {{ end }}
+
+  <div class="post-info">
+    <h2 class="post-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+    <div class="post-meta">
+      <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
+      {{ with .Params.categories }}
+        <span class="meta-cats">
+          {{ range . }}<a href="{{ "categories/" | relURL }}{{ . | urlize }}/" class="cat">{{ . }}</a>{{ end }}
+        </span>
+      {{ end }}
+      <span class="meta-read">{{ .ReadingTime }} min</span>
+    </div>
+    <p class="post-summary">
+      {{- $len := site.Params.summaryLength | default 120 -}}
+      {{- if .Description -}}
+        {{ .Description }}
+      {{- else -}}
+        {{ .Summary | plainify | htmlUnescape | truncate $len }}
+      {{- end -}}
+    </p>
+    {{ with .Params.tags }}
+    <div class="post-tags">
+      {{ range first 5 . }}<a class="tag" href="{{ "tags/" | relURL }}{{ . | urlize }}/">#{{ . }}</a>{{ end }}
+    </div>
+    {{ end }}
+  </div>
+</article>

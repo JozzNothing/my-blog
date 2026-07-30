@@ -1,0 +1,63 @@
+<!-- Source comment translated from the original theme -->
+{{ $pag := $.Paginator }}
+{{ if gt $pag.TotalPages 1 }}
+<nav class="pagination-wrapper">
+  <ul class="pagination">
+    <!-- previous page -->
+    <li class="page-item {{ if not $pag.HasPrev }}disabled{{ end }}">
+      {{ if $pag.HasPrev }}
+        <a class="page-link" href="{{ $pag.Prev.URL }}" aria-label="Previous">
+          <span aria-hidden="true">&laquo;</span>
+        </a>
+      {{ else }}
+        <span class="page-link">&laquo;</span>
+      {{ end }}
+    </li>
+
+    <!-- Source comment translated from the original theme -->
+    {{ $slot := 2 }}  <!-- current 2 -->
+    {{ $start := sub $pag.PageNumber $slot }}
+    {{ $end   := add $pag.PageNumber $slot }}
+    {{ if le $start 1 }}{{ $end = add $end (sub 1 $start) }}{{ end }}
+    {{ if ge $end $pag.TotalPages }}{{ $start = sub $start (sub $end $pag.TotalPages) }}{{ end }}
+    {{ if le $start 1 }}{{ $start = 1 }}{{ end }}
+    {{ if ge $end $pag.TotalPages }}{{ $end = $pag.TotalPages }}{{ end }}
+
+    <!-- first page -->
+    {{ if gt $start 1 }}
+      <li class="page-item"><a class="page-link" href="{{ $pag.First.URL }}">1</a></li>
+      {{ if gt $start 2 }}<li class="page-item disabled"><span class="page-link">…</span></li>{{ end }}
+    {{ end }}
+
+    <!-- Source comment translated from the original theme -->
+    {{ range $p := $pag.Pagers }}
+      {{ if and (ge $p.PageNumber $start) (le $p.PageNumber $end) }}
+        <li class="page-item {{ if eq $p $pag }}active{{ end }}">
+          {{ if eq $p $pag }}
+            <span class="current">{{ $p.PageNumber }}</span>
+          {{ else }}
+            <a class="page-link" href="{{ $p.URL }}">{{ $p.PageNumber }}</a>
+          {{ end }}
+        </li>
+      {{ end }}
+    {{ end }}
+
+    <!-- last page -->
+    {{ if lt $end $pag.TotalPages }}
+      {{ if lt (add $end 1) $pag.TotalPages }}<li class="page-item disabled"><span class="page-link">…</span></li>{{ end }}
+      <li class="page-item"><a class="page-link" href="{{ $pag.Last.URL }}">{{ $pag.TotalPages }}</a></li>
+    {{ end }}
+
+    <!-- next page -->
+    <li class="page-item {{ if not $pag.HasNext }}disabled{{ end }}">
+      {{ if $pag.HasNext }}
+        <a class="page-link" href="{{ $pag.Next.URL }}" aria-label="Next">
+          <span aria-hidden="true">&raquo;</span>
+        </a>
+      {{ else }}
+        <span class="page-link">&raquo;</span>
+      {{ end }}
+    </li>
+  </ul>
+</nav>
+{{ end }}

@@ -1,0 +1,1016 @@
+
+# ===== Hugo Demius Theme Configuration File =====
+# This file contains all feature settings for the Demius theme
+# Adjust the relevant settings for your site
+# ===== Site Basics =====
+baseURL = 'http://localhost:1313/'  # Base URL; change this to your real domain in production
+languageCode = 'en-US'
+locale = 'en-US'  # Site language code
+title = "do2z57's blog"  # Site title
+theme = 'demius'
+ignoreFiles = ['themes/demius/content/.*']                           
+
+# Ignore selected log warnings
+ignoreLogs = ['warning-goldmark-raw-html']
+
+# ===== RSS Feed Settings =====
+copyright = "Copyright © 2026 do2z57's blog"  # RSS copyright text
+rssLimit = 20  # Maximum number of RSS items
+
+# ===== Pagination Settings =====
+[pagination]
+  pagerSize = 12  # Posts per page (used by single-column and two-column layouts)
+
+# ===== Language And Locale Settings =====
+defaultContentLanguage = 'en'  # Default content language
+hasCJKLanguage = true  # Enable CJK support to improve Chinese/Japanese/Korean typography
+
+# ===== Permalink And Taxonomy Settings =====
+# Configure stable post permalinks to avoid SEO issues when posts are edited
+[permalinks]
+  posts = "/posts/:slug.html"  # Post permalink format
+[taxonomies]
+  tag = "tags"  # Tag taxonomy name
+  category = "categories"  # Category taxonomy name
+
+# ===== Output Format Settings =====
+[outputs]
+  home = ["HTML", "RSS", "JSON"]  # Home outputs HTML, RSS, and JSON (RSS for feeds, JSON for the local search index)
+
+# ===== Menu Settings =====
+[menu]
+# Main navigation menu settings
+  [[menu.main]]
+    name = "Home"
+    url = "/"
+    weight = 1
+    [menu.main.params]
+      icon = "/img/icons/shouye.svg"  # Menu icon path
+
+# Stat menu (top-level menu with submenus)
+  [[menu.main]]
+    name = "Stat"
+    url = "#"
+    weight = 2
+    identifier = "statistics"  # Parent identifier used by submenus
+    [menu.main.params]
+      icon = "/img/icons/tongji.svg"
+
+# Archive submenu under the Stats menu
+  [[menu.main]]
+    name = "Archive"
+    url = "/posts/"
+    weight = 1
+    parent = "statistics"  # Sets the parent menu to Stats
+    [menu.main.params]
+      icon = "/img/icons/blog.svg"
+
+# Categories submenu under the Stats menu
+  [[menu.main]]
+    name = "Categories"
+    url = "/categories/"
+    weight = 2
+    parent = "statistics"  # Sets the parent menu to Stats
+    [menu.main.params]
+      icon = "/img/icons/fenlei.svg"
+
+# Tags submenu under the Stats menu
+  [[menu.main]]
+    name = "Tags"
+    url = "/tags/"
+    weight = 3
+    parent = "statistics"  # Sets the parent menu to Stats
+    [menu.main.params]
+      icon = "/img/icons/biaoqian.svg"
+  
+# Data submenu under the Stats menu
+  [[menu.main]]
+    name = "Data"
+    url = "/data/"
+    weight = 4
+    parent = "statistics"  # Sets the parent menu to Stats
+    [menu.main.params]
+      icon = "/img/icons/shuju.svg"
+
+# About page
+  [[menu.main]]
+    name = "About"
+    url = "/about/"
+    weight = 3
+    [menu.main.params]
+      icon = "/img/icons/guanyu.svg"
+
+# ===== Theme Parameter Settings =====
+[params]
+# ===== Site-Wide Grayscale Mode Settings =====
+  grayscaleMode = false  # Site-wide grayscale mode (one-click switch for memorial or special dates)
+  
+# ===== Basic Site Information =====
+  author = "do2z57"  # Site author/owner
+  description = "A personal blog for CTF writeups, programming notes, projects, and learning logs."  # Site description used for SEO
+  
+# ===== Layout Display Settings =====
+  homeColumns = 3  # Home main-column engine: 1=single column | 2=two columns | 3=masonry
+  mainSections = ["posts"]  # Home main content source sections (drives the card list)
+  summaryLength = 120  # Post summary length in characters, used in list summaries
+  
+# ===== Post Card Transparent Background Mode =====
+  postCardTransparentMode = false  # Enable transparent background mode for post cards (true=transparent effect, false=default background)
+  postCardTransparentType = "full"  # Transparent effect type: glass (frosted glass) or full (fully transparent)
+  
+# ===== Post Page Transparent Background Mode =====
+  postPageTransparentMode = false  # Enable transparent background mode for post pages (true=transparent effect, false=default background)
+  postPageTransparentType = "full"  # Transparent effect type: glass (frosted glass) or full (fully transparent)
+  
+# ===== Feature Toggle Settings =====
+  darkMode = true  # Enable dark mode by default; false means light mode by default
+  tocOpen = true  # Open the table of contents by default; false means collapsed by default
+  pjax = true  # Enable PJAX page transitions; false means normal page navigation
+  stickyHeader = false  # Keep the header sticky while scrolling down; false means not sticky
+  
+# ===== Site Font Settings =====
+  [params.font]
+    enable = false  # Whether to enable a custom font (true=enabled, false=use the system default font)
+    type = "local"  # Font type: online (such as Google Fonts) or local (local font file)
+# Online font settings (used when type = "online")
+    onlineUrl = ""  # Online font URL (for example: https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap)
+    fontFamily = ""  # Font family name (for example: 'Noto Sans SC', sans-serif)
+# Local font settings (used when type = "local")
+    localName = "Custom Local Font"  # Local font family name (used in font-family, for example: 'HarmonyOS Sans SC')
+    localPath = "/fonts/Custom Local Font.ttf"  # Local font file path (supports woff2/woff/ttf, for example: /fonts/HarmonyOS-Sans-SC.woff2)
+    localFormat = "ttf"  # Local font format: woff2, woff, or ttf
+  
+# ===== DevTools Protection Settings =====
+  [params.devToolsProtection]
+    enabled = false  # Whether to enable DevTools protection (true=enabled, false=disabled)
+    disableRightClick = true  # Whether to disable the context menu (true=disabled, false=allowed)
+    disableTextSelection = false  # Whether to disable text selection (true=disabled, false=allowed)
+    detectDevTools = true  # Whether to detect DevTools opening (true=detect, false=do not detect)
+    devToolsThreshold = 160  # DevTools detection threshold in pixels; DevTools is considered open when the window-size delta exceeds this value
+    disableConsole = true  # Whether to disable console output (true=disabled, false=allowed)
+    disableDebugger = false  # Whether to use debugger statements to block debugging (true=enabled, false=disabled)
+    preventIframe = true  # Whether to prevent opening the page in an iframe (true=prevent, false=allow)
+    onDevToolsOpen = "none"  # Action when DevTools is detected: none (do nothing), redirect, clear (clear the page), close (try to close), debugger
+    redirectUrl = "/"  # Redirect URL used when onDevToolsOpen is redirect
+  
+# ===== Reward Button Settings =====
+  [params.reward]
+    enable = true  # Whether to enable the reward button
+    buttonText = "☕ Thanks for the support"  # Button label
+    title = "If this article helped you, you can buy me a coffee."  # Reward prompt text
+    mbbank = "/img/mbbank.png"  # WeChat payment QR image URL
+    alipay = ""  # Alipay payment QR image URL
+  
+# ===== Post Interaction Feature Settings =====
+  [params.postActions]
+# Like feature
+    [params.postActions.like]
+      enable = false  # Whether to enable the like feature
+      icon = "fas fa-heart"  # Like icon (FontAwesome class name)
+      text = "Like"  # Button text
+      likedText = "Liked"  # Text shown after liking
+    
+# Share feature
+    [params.postActions.share]
+      enable = false  # Whether to enable the share feature
+      icon = "fas fa-share-alt"  # Share icon (FontAwesome class name)
+      text = "Share"  # Button text
+      
+# Share platform settings (displayed in order)
+# Supported platforms: WeChat, Weibo, QQ, Copy Link, { name = "Twitter", icon = "fab fa-twitter", color = "#1DA1F2", url = "https://twitter.com/intent/tweet?url={url}&text={title}" },
+# { name = "Facebook", icon = "fab fa-facebook", color = "#1877F2", url = "https://www.facebook.com/sharer/sharer.php?u={url}" },
+# { name = "", icon = "fab fa-weibo", color = "#E6162D", url = "https://service.weibo.com/share/share.php?url={url}&title={title}" },
+      platforms = [
+        { name = "WeChat", icon = "fab fa-weixin", color = "#07C160" },
+        
+        { name = "QQ", icon = "fab fa-qq", color = "#12B7F5", url = "https://connect.qq.com/widget/shareqq/index.html?url={url}&title={title}&summary={description}" },
+        
+        { name = "Copy Link", icon = "fas fa-link", color = "#666666" }
+      ]
+  
+# ===== Video Support Settings =====
+  [params.video]
+    enable = true  # Whether to enable video embeds (supports Bilibili, Douyin, YouTube, etc.)
+  
+# ===== Pinned Post Style Settings =====
+  [params.pinned]
+# Pinned badge icon and text color settings
+    iconColor = "#4CEC12"  # Icon color (default: #FFFFFF white)
+    textColor = "#4CEC12"  # Text color (default: #FFFFFF white)
+    
+# Dark-mode colors (optional; falls back to light-mode colors if unset)
+    iconColorDark = "#4CEC12"  # Dark-mode icon color
+    textColorDark = "#4CEC12"  # Dark-mode text color
+  
+# ===== Post Encryption Settings =====
+  [params.encryption]
+    enable = true  # Whether to enable encryption
+    fullHint = "🔒 This post is encrypted. Enter the password to view the full content."  # Full-post encryption hint text
+    partialHint = "🔐 This section is encrypted. Enter the password to view it."  # Partial encryption hint text
+    wrongPasswordHint = "❌ Wrong password. Please try again."  # Wrong-password hint text
+    
+# Full-post encryption popup style settings
+    popupTextColor = "#ffffff"  # Full-post encryption popup text and icon color (white by default)
+    popupBackgroundColor = ""  # Full-post encryption popup background color (supports solid colors or gradients, such as "#667eea" or "linear-gradient(135deg, #667eea 0%, #764ba2 100%)")
+    popupBackgroundImage = ""  # Full-post encryption popup background image path (leave empty to disable it, for example: "/img/bg/encryption.jpg")
+    
+# Partial encryption popup style settings (independent from full-post settings)
+    partialPopupTextColor = "#ffffff"  # Partial encryption popup text and icon color (leave empty to use the default theme color)
+    partialPopupBackgroundColor = "linear-gradient(135deg, #667eea 0%, #764ba2 100%)"  # Partial encryption popup background color (supports solid colors or gradients; leave empty to use the default background)
+    partialPopupBackgroundImage = ""  # Partial encryption popup background image path (leave empty to disable it)
+  
+# ===== Carousel Settings =====
+  [params.carousel]
+    enable = false  # Whether to enable the carousel
+    height = 200  # Carousel height (px)
+    autoplay = true  # Whether to autoplay
+    interval = 5000  # Autoplay interval (milliseconds)
+    direction = "horizontal"  # Transition direction: horizontal (left/right) or vertical (up/down)
+    showOnPages = ["home"]  # Pages where this is shown: home, all, or ["home", "posts"]
+    transparentMode = false  # Enable transparent background mode for the carousel (true=transparent effect, false=default background)
+    transparentType = "full"  # Transparent effect type: glass (frosted glass) or full (fully transparent)
+    
+  
+# Note: carousel items are configured in data/carousel.yaml
+# To change carousel items, edit data/carousel.yaml
+# ===== Search Module Settings =====
+  [params.search]
+    engine = "local"  # Search engine: local (local index) or algolia (reserved)
+    indexPath = "/index.json"  # Local index path (requires JSON in [outputs].home)
+
+# ===== Sidebar Display Control =====
+  [params.aside]
+# Unified sidebar mode
+    unifiedMode = true  # Enable unified sidebar mode (true=unified, false=separate cards)
+    
+# Transparent sidebar widget mode
+    transparentMode = false  # Enable transparent sidebar widgets (true=frosted glass effect, false=default background)
+    
+# Sidebar widget width mode
+    wideMode = "false"  # Sidebar width mode: false or "normal"=260px (default), "medium"=332px, true or "wide"=415px
+    
+# Left and right sidebar widget order
+    left  = ["author","announcement","visitor-info","life-time","recent-Comments","popular-Posts","advertisement"]
+    right = ["toc","tags","social-Media","hitokoto","random-image","music","series-posts","related-Posts", "recent-Posts","categories", "archive","data-stats"]
+
+# Widget visibility toggles (default true means shown when unset)
+    showAuthor = true  # Author profile card
+    showToc = true  # Table of contents widget
+    showTags = false  # Tag cloud
+    showRecent = false  # Recent posts widget
+    showCategories = false  # Categories widget
+    showArchive = false  # Archive widget
+    showPopularPosts = false  # Popular posts widget
+    showRelatedPosts = false  # Related posts widget
+    showSocialMedia = true  # Social media widget
+    showAdvertisement = false  # Advertisement slot
+    showAnnouncement = true  # Announcement widget
+    showLifeTime = false  # Life countdown widget
+    showDataStats = false  # Data stats widget
+    showHitokoto = false  # Quote widget
+    showVisitorInfo = false  # Visitor info widget
+    showRandomImage = false  # Random image widget
+    showMusic = false  # Music widget
+
+# Author widget settings
+    [params.aside.author]
+      enableBackground = false  # Whether to enable a background image/color
+      backgroundImage = ""  # Background image URL (leave empty to hide the background image)
+      backgroundColor = ""  # Background color (leave empty to disable background color; supports gradients, for example: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)")
+      backgroundSize = "cover"  # Background image size: cover | contain | auto
+      backgroundPosition = "center"  # Background image position: center | top | bottom | left | right
+      backgroundRepeat = "no-repeat"  # Background image repeat: no-repeat | repeat | repeat-x | repeat-y
+      textColor = ""  # Text color (leave empty to use the default color)
+      textShadow = false  # Whether to add text shadow (improves readability on background images)
+      overlayColor = ""  # Overlay color (adds a translucent overlay on background images, for example: "rgba(0, 0, 0, 0.3)")
+      borderRadius = ""  # Border radius (leave empty to use the default radius)
+
+# Announcement widget settings
+    [params.aside.announcement]
+      enableBackground = false  # Whether to enable a background image/color
+      backgroundImage = ""  # Background image URL (leave empty to hide the background image)
+      backgroundColor = ""  # Background color (leave empty to disable background color; supports gradients, for example: "linear-gradient(135deg, #ffa502 0%, #ff6348 100%)")
+      backgroundSize = "cover"  # Background image size: cover | contain | auto
+      backgroundPosition = "center"  # Background image position: center | top | bottom | left | right
+      backgroundRepeat = "no-repeat"  # Background image repeat: no-repeat | repeat | repeat-x | repeat-y
+      textColor = ""  # Text color (leave empty to use the default color)
+      textShadow = false  # Whether to add text shadow (improves readability on background images)
+      overlayColor = ""  # Overlay color (adds a translucent overlay on background images, for example: "rgba(0, 0, 0, 0.3)")
+      borderRadius = ""  # Border radius (leave empty to use the default radius)
+
+# Life countdown widget settings
+    [params.aside.lifeTime]
+      title = "Life Countdown"  # Widget title
+      enableBackground = false  # Whether to enable a background image/color
+      backgroundImage = ""  # Background image URL (leave empty to hide the background image)
+      backgroundColor = ""  # Background color (leave empty to disable background color; supports gradients, for example: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)")
+      backgroundSize = "cover"  # Background image size: cover | contain | auto
+      backgroundPosition = "center"  # Background image position: center | top | bottom | left | right
+      backgroundRepeat = "no-repeat"  # Background image repeat: no-repeat | repeat | repeat-x | repeat-y
+      textColor = ""  # Text color (leave empty to use the default color)
+      textShadow = false  # Whether to add text shadow (improves readability on background images)
+      overlayColor = ""  # Overlay color (adds a translucent overlay on background images, for example: "rgba(0, 0, 0, 0.3)")
+      borderRadius = ""  # Border radius (leave empty to use the default radius)
+
+# Data stats widget settings
+    [params.aside.dataStats]
+      title = "DataStats"  # Widget title
+      enableBackground = false  # Whether to enable a background image/color
+      backgroundImage = ""  # Background image URL (leave empty to hide the background image)
+      backgroundColor = ""  # Background color (leave empty to disable background color; supports gradients, for example: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)")
+      backgroundSize = "cover"  # Background image size: cover | contain | auto
+      backgroundPosition = "center"  # Background image position: center | top | bottom | left | right
+      backgroundRepeat = "no-repeat"  # Background image repeat: no-repeat | repeat | repeat-x | repeat-y
+      textColor = ""  # Text color (leave empty to use the default color)
+      textShadow = false  # Whether to add text shadow (improves readability on background images)
+      overlayColor = ""  # Overlay color (adds a translucent overlay on background images, for example: "rgba(0, 0, 0, 0.3)")
+      borderRadius = ""  # Border radius (leave empty to use the default radius)
+# datashow
+      showPostsCount = true  # post
+      showTagsCount = true  # Tagscount
+      showCategoriesCount = true  # Categoriescount
+      showRunningYear = false  # Show the number of running years
+      showTotalWords = true  # Show total word count
+      showResponseTime = true  # Show response time
+      showLastUpdate = true  # time
+      showCommentCount = true  # comments (Artalk APIsupports)
+
+# Quote widget settings
+    [params.aside.hitokoto]
+      title = "Quote"  # Widget title
+      enabled = true  # Whether to enable the widget
+      apiType = "jinrishici"  # API type: nsmao (Qingju API) or jinrishici (Jinrishici poetry API)
+      showFrom = true  # Whether to show the source
+# Qingju API settings
+      nsmaoApiKey = ""  # Qingju API key (left blank in the example; configure your own key)
+      nsmaoApiUrl = ""  # Qingju API URL (left blank in the example; configure your own URL)
+      enableBackground = true  # Whether to enable a background image/color
+      backgroundImage = ""  # Background image URL (leave empty to hide the background image)
+      backgroundColor = ""  # Background color (leave empty to disable background color; supports gradients, for example: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)")
+      backgroundSize = "cover"  # Background image size: cover | contain | auto
+      backgroundPosition = "center"  # Background image position: center | top | bottom | left | right
+      backgroundRepeat = "no-repeat"  # Background image repeat: no-repeat | repeat | repeat-x | repeat-y
+      textColor = ""  # Text color (leave empty to use the default color)
+      textShadow = true  # Whether to add text shadow (improves readability on background images)
+      overlayColor = ""  # Overlay color (adds a translucent overlay on background images, for example: "rgba(0, 0, 0, 0.3)")
+      borderRadius = ""  # Border radius (leave empty to use the default radius)
+
+# Random image widget settings
+    [params.aside.randomImage]
+      title = "Random Image"  # Widget title
+      enabled = false  # Whether to enable the widget
+# API settings (supports multiple APIs; one is chosen randomly)
+      apis = []
+      refreshInterval = 0  # Auto-refresh interval in seconds; 0 disables auto refresh
+      showRefreshButton = true  # Whether to show the refresh button
+      enableBackground = false  # Whether to enable a background image/color
+      backgroundImage = ""  # Background image URL (leave empty to hide the background image)
+      backgroundColor = ""  # Background color (leave empty to disable background color; supports gradients, for example: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)")
+      backgroundSize = "cover"  # Background image size: cover | contain | auto
+      backgroundPosition = "center"  # Background image position: center | top | bottom | left | right
+      backgroundRepeat = "no-repeat"  # Background image repeat: no-repeat | repeat | repeat-x | repeat-y
+      textColor = ""  # Text color (leave empty to use the default color)
+      textShadow = false  # Whether to add text shadow (improves readability on background images)
+      overlayColor = ""  # Overlay color (adds a translucent overlay on background images, for example: "rgba(0, 0, 0, 0.3)")
+      borderRadius = ""  # Border radius (leave empty to use the default radius)
+
+# Visitor info widget settings
+    [params.aside.visitorInfo]
+      title = "Visitor Info"  # Widget title
+      enabled = true  # Whether to enable the widget
+      apiKey = ""  # Qingju API key (left blank in the example; configure your own key)
+      customLat = 0.0  # Custom latitude (site location, used for distance calculation)
+      customLng = 0.0  # Custom longitude (site location, used for distance calculation)
+      siteName = "示例站点"  # Site name (shown in distance information instead of "this site")
+      fontColor = "deepskyblue"  # Highlight text color (location, IP, distance, etc.)
+      showFriendsLinks = true  # Whether to show friend-link buttons (Travellings, shuttle)
+      travellingsLink = true  # Whether to show the Travellings link relay
+      blogsClubLink = false  # Whether to show the BlogsClub shuttle link
+      enableBackground = false  # Whether to enable a background image/color
+      backgroundImage = ""  # Background image URL (leave empty to hide the background image)
+      backgroundColor = ""  # Background color (leave empty to disable background color; supports gradients, for example: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)")
+      backgroundSize = "cover"  # Background image size: cover | contain | auto
+      backgroundPosition = "center"  # Background image position: center | top | bottom | left | right
+      backgroundRepeat = "no-repeat"  # Background image repeat: no-repeat | repeat | repeat-x | repeat-y
+      textColor = ""  # Text color (leave empty to use the default color)
+      textShadow = false  # Whether to add text shadow (improves readability on background images)
+      overlayColor = ""  # Overlay color (adds a translucent overlay on background images, for example: "rgba(0, 0, 0, 0.3)")
+      borderRadius = ""  # Border radius (leave empty to use the default radius)
+
+# Music widget settings (, settings)
+    [params.aside.music]
+      title = "Music"  # Widget title
+      enabled = false  # Whether to enable the widget
+      enableBackground = true  # Whether to enable a background image/color
+      backgroundImage = ""  # Background image URL (leave empty to hide the background image)
+      backgroundColor = ""  # Background color (leave empty to disable background color; supports gradients, for example: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)")
+      backgroundSize = "cover"  # Background image size: cover | contain | auto
+      backgroundPosition = "center"  # Background image position: center | top | bottom | left | right
+      backgroundRepeat = "no-repeat"  # Background image repeat: no-repeat | repeat | repeat-x | repeat-y
+      textColor = ""  # Text color (leave empty to use the default color)
+      textShadow = false  # Whether to add text shadow (improves readability on background images)
+      overlayColor = ""  # Overlay color (adds a translucent overlay on background images, for example: "rgba(0, 0, 0, 0.3)")
+      borderRadius = ""  # Border radius (leave empty to use the default radius)
+# settings (supports)
+# 1: use ()
+# items = [
+# { server = "netease", type = "playlist", id = "2854093572", badge = "violet" }
+# ]
+# 2: use (supports, )
+       [[params.aside.music.items]]
+         server = "netease"  # : netease (), tencent (QQ), kugou (), xiami (), baidu (), local (local)
+         type = "playlist"  # : song (), playlist (), album (), artist (), search (search)
+         id = "2854093572"  # ID (, local)
+         badge = "violet"  # color: violet, cyan, gold, pink, blue (optional)
+         autoplay = false  # (optional)
+# theme = "#2980b9" # color (optional)
+# loop = "all" # mode: all, one, none (optional)
+# order = "list" # : list, random (optional)
+# volume = 0.7 # : 0-1 (optional)
+         listFolded = true  # (optional)
+
+# listMaxHeight = "340px" # (optional)
+# mini = false # mode (optional)
+# fixed = false # mode (optional)
+# [[params.aside.music.items]]
+# server = "local" # localmode
+# url = "/audio/demo.mp3" # URL ()
+# name = "example" # (optional)
+# artist = "Demius" # (optional)
+# cover = "/img/default-cover.jpg" # (optional)
+# badge = "blue" # color (optional)
+# Social media widget settings
+    [params.aside.social-Media]
+      enableBackground = false  # Whether to enable a background image/color
+      backgroundImage = ""  # Background image URL (leave empty to hide the background image)
+      backgroundColor = ""  # Background color (leave empty to disable background color; supports gradients, for example: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)")
+      backgroundSize = "cover"  # Background image size: cover | contain | auto
+      backgroundPosition = "center"  # Background image position: center | top | bottom | left | right
+      backgroundRepeat = "no-repeat"  # Background image repeat: no-repeat | repeat | repeat-x | repeat-y
+      textColor = ""  # Text color (leave empty to use the default color)
+      textShadow = false  # Whether to add text shadow (improves readability on background images)
+      overlayColor = ""  # Overlay color (adds a translucent overlay on background images, for example: "rgba(0, 0, 0, 0.3)")
+      borderRadius = ""  # Border radius (leave empty to use the default radius)
+
+# showcount
+    popularCount = 5  # postshowcount
+    recentCount = 5  # postshowcount
+    relatedCount = 5  # postshowcount
+    tagsCount = 20  # Tagsshowcount (0showall)
+
+# postsettings
+    [params.aside.recent-Posts]
+      enableBackground = false  # Whether to enable a background image/color
+      backgroundImage = ""  # Background image URL (leave empty to hide the background image)
+      backgroundColor = ""  # Background color (leave empty to disable background color; supports gradients, for example: "linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)")
+      backgroundSize = "cover"  # Background image size: cover | contain | auto
+      backgroundPosition = "center"  # Background image position: center | top | bottom | left | right
+      backgroundRepeat = "no-repeat"  # Background image repeat: no-repeat | repeat | repeat-x | repeat-y
+      textColor = ""  # Text color (leave empty to use the default color)
+      textShadow = false  # Whether to add text shadow (improves readability on background images)
+      overlayColor = ""  # Overlay color (adds a translucent overlay on background images, for example: "rgba(0, 0, 0, 0.3)")
+      borderRadius = ""  # Border radius (leave empty to use the default radius)
+
+# Related posts widget settings
+    [params.aside.related-Posts]
+      enableBackground = true  # Whether to enable a background image/color
+      backgroundImage = "/img/bg.jpg"  # Background image URL (leave empty to hide the background image)
+      backgroundColor = ""  # Background color (leave empty to disable background color; supports gradients, for example: "linear-gradient(135deg, #fa709a 0%, #fee140 100%)")
+      backgroundSize = "cover"  # Background image size: cover | contain | auto
+      backgroundPosition = "center"  # Background image position: center | top | bottom | left | right
+      backgroundRepeat = "no-repeat"  # Background image repeat: no-repeat | repeat | repeat-x | repeat-y
+      textColor = ""  # Text color (leave empty to use the default color)
+      textShadow = false  # Whether to add text shadow (improves readability on background images)
+      overlayColor = ""  # Overlay color (adds a translucent overlay on background images, for example: "rgba(0, 0, 0, 0.3)")
+      borderRadius = ""  # Border radius (leave empty to use the default radius)
+
+# Table of contents widget settings
+    [params.aside.toc]
+      enableBackground = false  # Whether to enable a background image/color
+      backgroundImage = ""  # Background image URL (leave empty to hide the background image)
+      backgroundColor = ""  # Background color (leave empty to disable background color; supports gradients, for example: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)")
+      backgroundSize = "cover"  # Background image size: cover | contain | auto
+      backgroundPosition = "center"  # Background image position: center | top | bottom | left | right
+      backgroundRepeat = "no-repeat"  # Background image repeat: no-repeat | repeat | repeat-x | repeat-y
+      textColor = ""  # Text color (leave empty to use the default color)
+      textShadow = false  # Whether to add text shadow (improves readability on background images)
+      overlayColor = ""  # Overlay color (adds a translucent overlay on background images, for example: "rgba(0, 0, 0, 0.3)")
+      borderRadius = ""  # Border radius (leave empty to use the default radius)
+# content
+      mobilePopupMode = "sidebar"  # mode: "sidebar" () "toc-only" ()
+
+# Tags widget settings
+    [params.aside.tags]
+      enableBackground = true  # Whether to enable a background image/color
+      backgroundImage = ""  # Background image URL (leave empty to hide the background image)
+      backgroundColor = ""  # Background color (leave empty to disable background color; supports gradients, for example: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)")
+      backgroundSize = "cover"  # Background image size: cover | contain | auto
+      backgroundPosition = "center"  # Background image position: center | top | bottom | left | right
+      backgroundRepeat = "no-repeat"  # Background image repeat: no-repeat | repeat | repeat-x | repeat-y
+      textColor = ""  # Text color (leave empty to use the default color)
+      textShadow = false  # Whether to add text shadow (improves readability on background images)
+      overlayColor = ""  # Overlay color (adds a translucent overlay on background images, for example: "rgba(0, 0, 0, 0.3)")
+      borderRadius = ""  # Border radius (leave empty to use the default radius)
+
+# Categories widget settings
+    [params.aside.categories]
+      enableBackground = true  # Whether to enable a background image/color
+      backgroundImage = ""  # Background image URL (leave empty to hide the background image)
+      backgroundColor = ""  # Background color (leave empty to disable background color; supports gradients, for example: "linear-gradient(135deg, #ff8a65 0%, #fee140 100%)")
+      backgroundSize = "cover"  # Background image size: cover | contain | auto
+      backgroundPosition = "center"  # Background image position: center | top | bottom | left | right
+      backgroundRepeat = "no-repeat"  # Background image repeat: no-repeat | repeat | repeat-x | repeat-y
+      textColor = ""  # Text color (leave empty to use the default color)
+      textShadow = false  # Whether to add text shadow (improves readability on background images)
+      overlayColor = ""  # Overlay color (adds a translucent overlay on background images, for example: "rgba(0, 0, 0, 0.3)")
+      borderRadius = ""  # Border radius (leave empty to use the default radius)
+
+# Advertisement widget settings
+    [params.aside.advertisement]
+      enableBackground = true  # Whether to enable a background image/color
+      backgroundImage = ""  # Background image URL (leave empty to hide the background image)
+      backgroundColor = ""  # Background color (leave empty to disable background color; supports gradients, for example: "linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%)")
+      backgroundSize = "cover"  # Background image size: cover | contain | auto
+      backgroundPosition = "center"  # Background image position: center | top | bottom | left | right
+      backgroundRepeat = "no-repeat"  # Background image repeat: no-repeat | repeat | repeat-x | repeat-y
+      textColor = ""  # Text color (leave empty to use the default color)
+      textShadow = false  # Whether to add text shadow (improves readability on background images)
+      overlayColor = ""  # Overlay color (adds a translucent overlay on background images, for example: "rgba(0, 0, 0, 0.3)")
+      borderRadius = ""  # Border radius (leave empty to use the default radius)
+
+# Popular posts widget settings
+    [params.aside.popular-Posts]
+      enableBackground = false  # Whether to enable a background image/color
+      backgroundImage = ""  # Background image URL (leave empty to hide the background image)
+      backgroundColor = ""  # Background color (leave empty to disable background color; supports gradients, for example: "linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%)")
+      backgroundSize = "cover"  # Background image size: cover | contain | auto
+      backgroundPosition = "center"  # Background image position: center | top | bottom | left | right
+      backgroundRepeat = "no-repeat"  # Background image repeat: no-repeat | repeat | repeat-x | repeat-y
+      textColor = ""  # Text color (leave empty to use the default color)
+      textShadow = true  # Whether to add text shadow (improves readability on background images)
+      overlayColor = ""  # Overlay color (adds a translucent overlay on background images, for example: "rgba(0, 0, 0, 0.3)")
+      borderRadius = ""  # Border radius (leave empty to use the default radius)
+
+# Recent comments widget settings
+    [params.aside.recentComments]
+      enable = false  # Whether to enablecomments
+      count = 5  # showcommentscount
+      
+# backgroundsettings
+      enableBackground = false  # Whether to enable a background image/color
+      backgroundImage = ""  # Background image URL (leave empty to hide the background image)
+      backgroundColor = ""  # Background color (leave empty to disable background color; supports gradients, for example: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)")
+      backgroundSize = "cover"  # Background image size: cover | contain | auto
+      backgroundPosition = "center"  # Background image position: center | top | bottom | left | right
+      backgroundRepeat = "no-repeat"  # Background image repeat: no-repeat | repeat | repeat-x | repeat-y
+      textColor = ""  # Text color (leave empty to use the default color)
+      textShadow = false  # Whether to add text shadow (improves readability on background images)
+      overlayColor = ""  # Overlay color (adds a translucent overlay on background images, for example: "rgba(0, 0, 0, 0.3)")
+      borderRadius = ""  # Border radius (leave empty to use the default radius)
+
+# Archive widget settings
+    [params.aside.archive]
+      defaultOpenCurrentYear = true  # default
+      defaultOpenCurrentMonth = false  # default""
+      showStats = true  # showStats, Archiveshow" X post / Y "Stats
+      groupBy = "month"  # : year, month, day
+      
+# backgroundsettings
+      enableBackground = false  # Whether to enable a background image/color
+      backgroundImage = ""  # Background image URL (leave empty to hide the background image)
+      backgroundColor = ""  # Background color (leave empty to disable background color; supports gradients, for example: "linear-gradient(135deg, #a8e063 0%, #56ab2f 100%)")
+      backgroundSize = "cover"  # Background image size: cover | contain | auto
+      backgroundPosition = "center"  # Background image position: center | top | bottom | left | right
+      backgroundRepeat = "no-repeat"  # Background image repeat: no-repeat | repeat | repeat-x | repeat-y
+      textColor = ""  # Text color (leave empty to use the default color)
+      textShadow = false  # Whether to add text shadow (improves readability on background images)
+      overlayColor = ""  # Overlay color (adds a translucent overlay on background images, for example: "rgba(0, 0, 0, 0.3)")
+      borderRadius = ""  # Border radius (leave empty to use the default radius)
+    
+# Series posts widget settings
+    [params.aside.seriesPosts]
+      enable = false  # Whether to enablepost
+      enableCarousel = false  # Whether to enablefeature ()
+      carouselInterval = 8000  # ()
+      
+# backgroundsettings
+      enableBackground = false  # Whether to enable a background image/color
+      backgroundImage = ""  # Background image URL (leave empty to hide the background image)
+      backgroundColor = ""  # Background color (leave empty to disable background color; supports gradients, for example: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)")
+      backgroundSize = "cover"  # Background image size: cover | contain | auto
+      backgroundPosition = "center"  # Background image position: center | top | bottom | left | right
+      backgroundRepeat = "no-repeat"  # Background image repeat: no-repeat | repeat | repeat-x | repeat-y
+      textColor = ""  # Text color (leave empty to use the default color)
+      textShadow = false  # Whether to add text shadow (improves readability on background images)
+      overlayColor = ""  # Overlay color (adds a translucent overlay on background images, for example: "rgba(0, 0, 0, 0.3)")
+      borderRadius = ""  # Border radius (leave empty to use the default radius)
+      
+# post
+      [[params.aside.seriesPosts.series]]
+        name = "Hugo 博客搭建系列"
+        description = " Demius主题功能使用文档 "
+        slugs = ["a5wxauo6","ge0yozpt","5cilldeb"]  # postslug
+      
+      [[params.aside.seriesPosts.series]]
+        name = "Demius 主题使用"
+        description = "Demius 主题功能详解"
+        slugs = ["lyb5xlt2", "7hsd4t0x", "pkdvxhfn"]
+
+# ===== Related Posts Settings =====
+  [related]
+    threshold = 80  # , postshow (0-100)
+    includeNewer = true  # postpostpost
+    toLower = true  # TagsCategories
+    
+# : Tags
+    [[related.indices]]
+      name = "tags"  # post, useTags
+      weight = 100  # , (1-100)
+    
+# : Categories
+    [[related.indices]]
+      name = "categories"  # post, useCategories
+      weight = 80  # , Tags,
+
+# ===== Advertisement Settings =====
+  [params.advertisement]
+    enable = false  # Whether to enable
+    title = "Recommended Product"  # title
+    description = "Product description: ad slot demo"  # Advertisement description
+    image = ""  # URL (example, realURL)
+    link = ""  # link (example, reallink)
+
+# ===== Announcement Settings =====
+  [params.announcement]
+    enable = true  # Whether to enable
+    important = false  # (show)
+    title = "Site Notice"  # title
+    content = "Blog is still being tested before public release. Some pages and layouts may change."  # content
+    date = "2025-10-26"  # Announcement date
+    link = false  # Disable the theme default announcement link
+# ===== Contact Information Settings =====
+  [params.contact]
+    email = "2507ndquang@gmail.com"  # Contact email address
+
+# ===== Social Link Settings =====
+  [params.social]
+# link
+    links = [
+      { name = "Email", icon = "fas fa-envelope", url = "mailto:2507ndquang@gmail.com", color = "#333333" },
+      { name = "RSS", icon = "fas fa-rss", url = "/index.xml", color = "#333333" }
+    ]
+
+# customcontent
+    [params.social.custom]
+      enable = false  # Whether to enablecustomcontent
+      title = ""  # customcontenttitle
+      content = ""
+
+# ===== Background Image Settings =====
+  [params.background]
+# backgroundsettings
+    effect_mode = "transparent"  # backgroundmode: transparent (transparent), glass (), translucent (transparent), solid (, supportscolor#4fc3f7)
+    
+# backgroundsettings
+    [params.background.site]
+      enable = false  # Whether to enablebackground
+      image = ""  # backgroundURL
+      blur = 0  # background(px)
+      brightness = 88  # background(%)
+      opacity = 82  # backgroundtransparent(%)
+  
+# ===== Background Particle Effect Settings =====
+  [params.particleEffect]
+    enable = true  # Whether to enablebackground (true=enabled, false=disabled)
+    count = 150  # count (: 50-150, count)
+    color = ""  # color (leave empty: modewhite, mode)
+# : rgba(255, 255, 255, 0.5) #ffffff
+    lineColor = ""  # color (leave empty)
+# : rgba(255, 255, 255, 0.1) #ffffff
+    lineDistance = 150  # (, )
+    speed = 0.5  # (: 0.1-2.0)
+    radius = 1.5  # ()
+    interactive = true  # Whether to enable (true=, false=)
+    zIndex = 0  # (0=background, )
+    
+# ===== Home Hero Image Settings =====
+  [params.homeBigImage]
+    enable = true  # Whether to enablefeature
+    mode = "mode2"  # mode: mode1 () mode2 ()
+    
+# settings
+    title = "do2z57's blog"  # title
+    subtitle = "明日も明後日も、きっと大丈夫。"  # title
+    
+# modesettings ()
+    [params.homeBigImage.mode1]
+      backgroundImage = "/img/my-index.png"  # Mode 1 hero image for the main column
+      arrowAnimation = true  # show
+      scrollSpeed = 500  # Scroll animation speed
+      cardAnimation = true  # Whether to enable
+      cardAnimationSpeed = "normal"  # : slow, normal, fast
+    
+# modesettings (usebackground)
+    [params.homeBigImage.mode2]
+      fullScreen = true  # show
+      overlayOpacity = 0.5  # transparent
+      customBackgroundImage = "/img/my-index.png"  # backgroundsettings, usebackground
+      
+# settings (Mode2modetitle)
+      typewriterEnable = true  # Whether to enable
+      typewriterSpeed = 100  # (/, 50-200)
+      typewriterDelay = 1000  # (, 500-2000)
+      typewriterCursor = true  # show
+      typewriterLoop = false  # Whether to loop the typewriter effect
+ 
+# ===== Image Asset Settings =====
+  [params.images]
+    avatar = "/img/my-avatar.png"  # path
+    hidePostImageBanners = true  # Hide post cover/banner images while keeping avatar, site background, and home hero images
+    defaultCover = "/img/default-cover.webp"  # postdefaultpath
+    fallbackImage = "/img/404.jpg"  # Fallback image when image loading fails
+    favicon = "/img/my-favicon.ico"  # (favicon)
+    logo = "/img/my-logo.png"  # LOGO(optional)
+
+# ===== Floating Button Settings =====
+  [params.floatButtons]
+    position = "right"  # : left right
+    showBackToTop = true  # show
+    showThemeToggle = true  # show
+    showSidebarToggle = true  # show
+    showImmersiveMode = false  # show (post)
+
+# ===== Content Rendering Settings =====
+[markup]
+  [markup.tableOfContents]
+    startLevel = 1  # h1title(#)
+    endLevel = 6  # h4title(####)
+    ordered = false  # show
+
+# ===== Comment System Settings =====
+[params.comment]
+  enable = false  # Whether to enablecomments
+  system = "artalk"  # usecomments, supports artalk, disqus, gitalk ()
+
+# featuresettings
+[params.danmaku]
+  enable = false  # Whether to enablefeature
+  scope = "all"  # : all (), page (page), post (post)
+  speed = 3  # (1-5, )
+  fontSize = 16  # (px)
+  opacity = 0.9  # transparent (0.1-1)
+  maxCount = 50  # showcount
+  updateInterval = 30000  # (, 30000 = 30)
+  showAvatar = true  # show
+  showTime = true  # showtime
+  loop = true  # (comments)
+  randomPosition = true  # randomY (false)
+  colorful = true  # Whether to enable (falseuse)
+  antiOverlap = true  # Whether to enable (detect)
+
+# Artalk settings (https://artalk.js.org)
+[params.comment.artalk]
+  server = ""  # Artalk URL
+  site = ""  # ( Artalk )
+  placeholder = "说点什么吧~"  # Comment box placeholder text
+  darkMode = true  # Whether to enablemode
+  locale = "zh-CN"  # Artalk UI locale
+  gravatar = "mp"  # Gravatar
+  pageSize = 10  # comments
+  emoticons = true  # Whether to enable
+  heightLimit = 500  # comments (px)
+
+# settings
+  useLocal = true  # true=uselocal false=useCDN
+
+# CDN settings ( useLocal = false )
+  cdn = [
+    { name = "jsDelivr", css = "https://cdn.jsdelivr.net/npm/artalk@2.9.1/dist/Artalk.css", js = "https://cdn.jsdelivr.net/npm/artalk@2.9.1/dist/Artalk.js" },
+    { name = "unpkg",    css = "https://unpkg.com/artalk@2.9.1/dist/Artalk.css",          js = "https://unpkg.com/artalk@2.9.1/dist/Artalk.js" },
+    { name = "elemecdn", css = "https://npm.elemecdn.com/artalk@2.9.1/dist/Artalk.css",   js = "https://npm.elemecdn.com/artalk@2.9.1/dist/Artalk.js" }
+  ]
+  cdnIndex = 1  # defaultuse 1 CDN
+
+# ===== Umami Analytics Settings =====
+[params.analytics]
+  [params.analytics.umami]
+    enable = false  # Whether to enableUmamiStats
+    scriptUrl = ""  # UmamiStatsURL
+    websiteId = ""  # ID
+# datapagesettings
+    showInDataPage = false  # datapageshowStatsdata
+    apiUrl = ""  # StatsdataAPIURL
+# postsettings
+    useForPostViews = false  # useUmami APIpost (defaulttrue, APIlocalStorage)
+
+# ===== Other Data Page Settings =====
+  [params.data]
+# datashow
+    showTotalWords = true  # Show total word count
+    showTotalPosts = true  # post
+    showResponseTime = true  # Show response time
+    showLastUpdate = true  # time
+    showCommentCount = false  # comments (Artalk APIsupports)
+
+# ===== Category/Tag Detail Page Settings =====
+[params.taxonomy]
+# postbackgroundmode
+  colorMode = "custom"  # backgroundmode: random(random) / custom(customcolor)
+  customColor = "#454141"  # custombackground (colorMode="custom")supports#RRGGBB
+
+# ===== Links Page Settings =====
+[params.links]
+# Linksbackgroundmode
+  cardColorMode = "random"  # backgroundmode: transparent(transparent) / random(random) / custom(customcolor)
+  cardCustomColor = "#f5f5f5"  # custombackground (cardColorMode="custom")supports#RRGGBB
+
+# ===== Friends Feed Page Settings =====
+[params.friendsCircle]
+# datasettings (allJSON, useRSS)
+# JSONdata
+# useRSSJSON, CORS
+# use GitHub Actions RSSJSON, : https://github.com/willow-god/Friend-Circle-Lite
+# local: python generate_friends_circle_json.py all.json static/all.json
+  preGeneratedJsonUrl = ""  # JSONdataURL (: "/all.json" "https://fc.example.com/all.json")
+  
+# showsettings
+  initialDisplayCount = 10  # showcount
+  loadMoreCount = 10  # showcount
+  
+# postbackgroundmodesettings
+  cardColorMode = "custom"  # backgroundmode: transparent(transparent) / random(random) / custom(customcolor)
+  cardCustomColor = "#1a1a1a"  # custombackground (cardColorMode="custom")supports#RRGGBB
+  
+# backgroundmodesettings
+  tabColorMode = "custom"  # backgroundmode: default(default) / random(random) / custom(customcolor)
+  tabCustomColor = "#667eea"  # custombackground (tabColorMode="custom")supports#RRGGBB
+  
+# postshowsettings (time)
+  defaultArticleDays = 3  # defaultshowNpost (, groupArticleDays settings)
+  
+# timesettings (optional, defaultArticleDays)
+# settingsshowNpost
+  [[params.friendsCircle.groupArticleDays]]
+    name = "Blog Network"  # (supports)
+    days = 1  # showNpost
+  
+# settings
+  [[params.friendsCircle.groupArticleDays]]
+    name = "Tech Blogs"
+    days = 30
+  
+# RSSsettings
+  rssTimeout = 10000  # RSStime ()
+  rssCacheTime = 3600000  # RSStime (, 1 = 3600000)
+
+[params.booklist]
+# Book Listbackgroundmode
+  cardColorMode = "random"  # backgroundmode: transparent(transparent) / random(random) / custom(customcolor)
+  cardCustomColor = "#f5f5f5"  # custombackground (cardColorMode="custom")supports#RRGGBB
+
+
+# ===== Gear Page Settings =====
+# Geardata data/gear.yaml settings
+# ===== Music Player Settings (Based On MetingJS) =====
+[params.music]
+  
+# MetingJS settings:
+# - use MetingJS (https://github.com/metowolf/MetingJS)
+# - supports, QQ, , ,
+# - supports, , , search,
+# - settingsAPI, MetingJS
+# custom Meting API URL (optional)
+# , use MetingJS defaultAPI
+# API, : https://github.com/metowolf/Meting
+  metingApi = ""  # leave emptyusedefaultAPI, APIURL
+  
+  
+
+# useexample: 
+# : {{< music server="netease" type="song" id="1234567" >}}
+# : {{< music server="tencent" type="playlist" id="456789" >}}
+# : {{< music server="kugou" type="album" id="abc123" >}}
+# search: {{< music server="netease" type="search" id="" >}}
+# : {{< music server="netease" type="artist" id="123" >}}
+# local: {{< music name="" artist="" url="/music/song.mp3" >}}
+# ===== Floating Music Player Settings (Independent From Sidebar Music) =====
+[params.floatMusicPlayer]
+# Whether to enable (, )
+  enabled = false
+  
+  
+  
+# datasettings: data/music-planet.yaml data
+# 1: section (0, supports)
+# sectionIndexes = [0, 1] # 12section
+# 2: sectiontitle (supports)
+# sectionTitles = ["", "QQ"] # titlesections
+# 3: sectiontitle
+  sectionTitle = "NetEase Cloud Music - Playlist"  # titlesection ()
+  
+  
+# 4: (, section)
+# sectionsitems
+# [[params.floatMusicPlayer.items]]
+# server = "netease"
+# type = "playlist"
+# id = "4977885420"
+# (optional)
+  autoplay = false  # Whether to autoplay
+# loop = "all" # mode: all, one, none
+# order = "list" # : list, random
+# volume = 0.7 # : 0-1
+  listFolded = true  # Whether the playlist is folded by default
+
+# listMaxHeight = "340px" #
+# mini = false # mode
+# fixed = false # mode
+# ===== Footer Settings =====
+[params.footer]
+  
+# beian = "ICP12345678" #
+# customcontent
+  custom = """
+    <div class="footer-links">
+      <a href="/sitemap.xml">Sitemap</a>
+    </div>
+  """
+
+# timeshowsettings
+  [params.footer.runningTime]
+    enable = true  # Whether to enabletimeshow
+    startDate = "2023-11-19"  # (: YYYY-MM-DD)
+    prefix = "From that day"  # Prefix text
+
+# ===== Popup Announcement Settings =====
+[params.popup]
+  enable = false  # Whether to enablefeature
+  zIndex = 10000  # ()
+
+# ===== Top Announcement Bar Settings =====
+[params.topAnnouncement]
+  enable = false  # Whether to enable
+  mode = "custom"  # showmode: custom (custom) shuoshuo (Notes)
+  height = 40  # (px)
+  stickyWithHeader = false  # (true=, false=)
+  
+# custommodesettings
+  [params.topAnnouncement.custom]
+    text = "Welcome to my blog!"  # content (supportsHTML)
+    link = ""  # redirectlink (optional, leave emptyredirect)
+    linkText = ""  # link (optional)
+  
+# Notesmodesettings
+  [params.topAnnouncement.shuoshuo]
+    apiUrl = ""  # NotesAPIURL
+    count = 3  # showNotes (1-5)
+    interval = 5000  # ()
+    transitionDuration = 1000  # time(, 200-1000)
+    showAvatar = true  # show
+    showTime = true  # showtime
+    cacheDuration = 1800000  # time(, 30=1800000)
+    clickable = false  # redirectNotespage (true=, false=)
+    shuoshuoPageUrl = ""  # NotespageURL (redirect)
+
+# ===== Post Link Card And Redirect Settings =====
+[params.linkCard]
+  enable = true  # Whether to enablelinkfeature
+  cardMode = "external"  # showmode: none (show), all (link), internal (link), external (link)
+  openInNewTab = true  # linkTags (true=Tags, false=page)
+  showArticleInfo = true  # showpost (link)
+  showArticleTitle = true  # showposttitle (link)
+  showArticleDate = true  # showpost (link)
+  showArticleSummary = true  # showpost (link)
+  redirectPage = true  # Whether to enableredirect (linkredirect)
+  
+# redirectsettings
+  [params.linkCard.redirect]
+    pagePath = "/go/"  # redirectpath ()
+    countdown = 3  # time (), 0redirect
+    showCountdown = true  # show
+    showButton = true  # showredirect
+    safeMessage = "😃 💡You will be redirected when the countdown ends. You can also click manually. Please protect your account and financial security."  # Safety message text
+  
+# (linkredirect)
+  replaceWhitelist = [
+# "https://example\\.com/.*", # example
+# "https://trusted-site\\.com" # example
+  ]
+  
+# page (pagelink)
+  pageWhitelist = [
+# "/posts/.*", # post
+    ".*"  # page
+  ]
+  
+# (link)
+  elementWhitelist = [
+    ".post-content"  # postcontent
+# "#article-container" # example
+  ]
+  
+# redirect (linkuseredirectshow)
+  redirectWhitelist = [
+# "https://zhihu\\.com/.*", # linkexample
+# "https://.*\\.github\\.io/.*"         # GitHub Pagesexample
+  ]

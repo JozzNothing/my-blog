@@ -1,0 +1,18 @@
+<header class="site-header">
+    <div class="logo">
+      <a href="/" aria-label="Home">{{ .Site.Title }}</a>
+    </div>
+  
+    <!-- mobile -->
+    <button class="mobile-menu-toggle" aria-label="Toggle menu">
+      <i class="fas fa-bars"></i>
+    </button>
+  
+    <!-- ( partial) -->
+    <nav class="site-nav">
+      {{ partial "header/navigation.html" . }}
+    </nav>
+  <button class="nav-search-trigger" aria-label="Search">
+    <i class="fas fa-search"></i>
+  </button>
+  </header>

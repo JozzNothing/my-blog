@@ -1,0 +1,248 @@
+{{/* floatingmusic player - settingsdata: data/music-planet.yaml */}}
+{{ $floatConfig := .Site.Params.floatMusicPlayer }}
+{{ $enableFloat := $floatConfig.enabled | default false }}
+{{ if $enableFloat }}
+  {{/* floatingmusic player - settingsdata: data/music-planet.yaml */}}
+  {{ $musicPlanetData := index site.Data "music-planet" }}
+  {{ if not $musicPlanetData }}
+    {{ $musicPlanetData = index site.Data "demius2" "music-planet" }}
+  {{ end }}
+  {{ $musicSections := slice }}
+  {{ if and $musicPlanetData $musicPlanetData.sections }}
+    {{ $musicSections = $musicPlanetData.sections }}
+  {{ end }}
+    {{/* data/music-planet.yaml data ( demius2/data) */}}
+    {{ $itemsCount := 0 }}
+    {{/* data/music-planet.yaml data ( demius2/data) */}}
+    {{ if $floatConfig.items }}
+      {{ range $musicSections }}
+        {{ range $item := .items }}
+          {{ range $configItem := $floatConfig.items }}
+            {{ if and (eq $item.server $configItem.server) (eq $item.type $configItem.type) (eq $item.id $configItem.id) }}
+              {{ $itemsCount = add $itemsCount 1 }}
+            {{ end }}
+          {{ end }}
+        {{ end }}
+      {{ end }}
+    {{ else }}
+      {{/* Calculateshow */}}
+      {{ $sectionTitle := $floatConfig.sectionTitle }}
+      {{ $sectionTitles := $floatConfig.sectionTitles }}
+      {{ $sectionIndexes := $floatConfig.sectionIndexes }}
+      
+      {{ range $idx, $section := $musicSections }}
+        {{ $shouldInclude := false }}
+        
+        {{/* Calculateshow */}}
+        {{ if $sectionTitle }}
+          {{ if eq $section.title $sectionTitle }}
+            {{ $shouldInclude = true }}
+          {{ end }}
+        {{/* 4: items () */}}
+        {{ else if $sectionTitles }}
+          {{ range $sectionTitles }}
+            {{ if in $section.title . }}
+              {{ $shouldInclude = true }}
+            {{ end }}
+          {{ end }}
+        {{/* 4: items () */}}
+        {{ else if $sectionIndexes }}
+          {{ range $sectionIndexes }}
+            {{ if eq $idx . }}
+              {{ $shouldInclude = true }}
+            {{ end }}
+          {{ end }}
+        {{ else }}
+          {{/* 1-3: section */}}
+          {{ if eq $idx 0 }}
+            {{ $shouldInclude = true }}
+          {{ end }}
+        {{ end }}
+        
+        {{ if $shouldInclude }}
+          {{ $itemsCount = add $itemsCount (len $section.items) }}
+        {{ end }}
+      {{ end }}
+    {{ end }}
+    
+    {{ if gt $itemsCount 0 }}
+<div id="music-player-float">
+  {{/* 1-3: section */}}
+  <div class="music-player-float-controls">
+    <button class="music-player-float-btn minimize-btn" aria-label="Minimize" title="Minimize">
+      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="5" y1="12" x2="19" y2="12"></line>
+      </svg>
+    </button>
+    <button class="music-player-float-btn close-btn" aria-label="Close" title="Close">
+      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="18" y1="6" x2="6" y2="18"></line>
+        <line x1="6" y1="6" x2="18" y2="18"></line>
+      </svg>
+    </button>
+  </div>
+  {{/* 3: title () */}}
+  <div class="music-player-float-drag-handle" title="Drag to move"></div>
+  {{/* 3: title () */}}
+  <div class="music-player-float-content">
+  {{/* 2: title */}}
+  {{ if $floatConfig.items }}
+    {{ range $musicSections }}
+      {{ range $item := .items }}
+        {{ range $configItem := $floatConfig.items }}
+          {{ if and (eq $item.server $configItem.server) (eq $item.type $configItem.type) (eq $item.id $configItem.id) }}
+            {{ if eq $item.server "local" }}
+              <audio controls preload="none" src="{{ $item.url }}">
+                您的浏览器不支持 audio Tags。
+              </audio>
+            {{ else }}
+              <meting-js 
+                server="{{ $item.server }}"
+                type="{{ $item.type }}"
+                id="{{ $item.id }}"
+                {{ if site.Params.music.metingApi }}api="{{ site.Params.music.metingApi }}"{{ end }}
+                {{/* 2: title */}}
+                {{ if $floatConfig.autoplay }}autoplay="{{ $floatConfig.autoplay }}"{{ else if $item.autoplay }}autoplay="{{ $item.autoplay }}"{{ end }}
+                {{ if $item.theme }}theme="{{ $item.theme }}"{{ end }}
+                {{ if $floatConfig.loop }}loop="{{ $floatConfig.loop }}"{{ else if $item.loop }}loop="{{ $item.loop }}"{{ end }}
+                {{ if $floatConfig.order }}order="{{ $floatConfig.order }}"{{ else if $item.order }}order="{{ $item.order }}"{{ end }}
+                {{ if $floatConfig.volume }}volume="{{ $floatConfig.volume }}"{{ else if $item.volume }}volume="{{ $item.volume }}"{{ end }}
+                {{ if $floatConfig.listFolded }}list-folded="{{ $floatConfig.listFolded }}"{{ else if $item.listFolded }}list-folded="{{ $item.listFolded }}"{{ end }}
+                {{ if $floatConfig.listMaxHeight }}list-max-height="{{ $floatConfig.listMaxHeight }}"{{ else if $item.listMaxHeight }}list-max-height="{{ $item.listMaxHeight }}"{{ end }}
+                {{ if $floatConfig.mini }}mini="{{ $floatConfig.mini }}"{{ else if $item.mini }}mini="{{ $item.mini }}"{{ end }}
+                {{ if $floatConfig.fixed }}fixed="{{ $floatConfig.fixed }}"{{ else if $item.fixed }}fixed="{{ $item.fixed }}"{{ end }}
+              ></meting-js>
+            {{ end }}
+          {{ end }}
+        {{ end }}
+      {{ end }}
+    {{ end }}
+  {{ else }}
+    {{/* 1: */}}
+    {{ $sectionTitle := $floatConfig.sectionTitle }}
+    {{ $sectionTitles := $floatConfig.sectionTitles }}
+    {{ $sectionIndexes := $floatConfig.sectionIndexes }}
+    
+    {{ range $idx, $section := $musicSections }}
+      {{ $shouldInclude := false }}
+      
+      {{/* 1: */}}
+      {{ if $sectionTitle }}
+        {{ if eq $section.title $sectionTitle }}
+          {{ $shouldInclude = true }}
+        {{ end }}
+      {{/* Set, defaultsection */}}
+      {{ else if $sectionTitles }}
+        {{ range $sectionTitles }}
+          {{ if in $section.title . }}
+            {{ $shouldInclude = true }}
+          {{ end }}
+        {{ end }}
+      {{/* Set, defaultsection */}}
+      {{ else if $sectionIndexes }}
+        {{ range $sectionIndexes }}
+          {{ if eq $idx . }}
+            {{ $shouldInclude = true }}
+          {{ end }}
+        {{ end }}
+      {{ else }}
+        {{/* button */}}
+        {{ if eq $idx 0 }}
+          {{ $shouldInclude = true }}
+        {{ end }}
+      {{ end }}
+      
+      {{ if $shouldInclude }}
+        {{ range $item := $section.items }}
+          {{ if eq $item.server "local" }}
+            <audio controls preload="none" src="{{ $item.url }}">
+              您的浏览器不支持 audio Tags。
+            </audio>
+          {{ else }}
+            <meting-js 
+              server="{{ $item.server }}"
+              type="{{ $item.type }}"
+              id="{{ $item.id }}"
+              {{ if site.Params.music.metingApi }}api="{{ site.Params.music.metingApi }}"{{ end }}
+              {{/* button */}}
+              {{ if $floatConfig.autoplay }}autoplay="{{ $floatConfig.autoplay }}"{{ else if $item.autoplay }}autoplay="{{ $item.autoplay }}"{{ end }}
+              {{ if $item.theme }}theme="{{ $item.theme }}"{{ end }}
+              {{ if $floatConfig.loop }}loop="{{ $floatConfig.loop }}"{{ else if $item.loop }}loop="{{ $item.loop }}"{{ end }}
+              {{ if $floatConfig.order }}order="{{ $floatConfig.order }}"{{ else if $item.order }}order="{{ $item.order }}"{{ end }}
+              {{ if $floatConfig.volume }}volume="{{ $floatConfig.volume }}"{{ else if $item.volume }}volume="{{ $item.volume }}"{{ end }}
+              {{ if $floatConfig.listFolded }}list-folded="{{ $floatConfig.listFolded }}"{{ else if $item.listFolded }}list-folded="{{ $item.listFolded }}"{{ end }}
+              {{ if $floatConfig.listMaxHeight }}list-max-height="{{ $floatConfig.listMaxHeight }}"{{ else if $item.listMaxHeight }}list-max-height="{{ $item.listMaxHeight }}"{{ end }}
+              {{ if $floatConfig.mini }}mini="{{ $floatConfig.mini }}"{{ else if $item.mini }}mini="{{ $item.mini }}"{{ end }}
+              {{ if $floatConfig.fixed }}fixed="{{ $floatConfig.fixed }}"{{ else if $item.fixed }}fixed="{{ $item.fixed }}"{{ end }}
+            ></meting-js>
+          {{ end }}
+        {{ end }}
+      {{ end }}
+    {{ end }}
+  {{ end }}
+  </div>
+</div>
+
+{{/* www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"> */}}
+<script>
+  window.musicFloatPlayerConfig = {
+    enabled: {{ $enableFloat }},
+    itemsCount: {{ $itemsCount }},
+    dataSource: '{{ if index site.Data "music-planet" }}music-planet{{ else }}demius2/music-planet{{ end }}'
+  };
+</script>
+    {{ else }}
+<div id="music-player-float">
+  <div class="music-player-float-controls">
+    <button class="music-player-float-btn minimize-btn" aria-label="Minimize" title="Minimize">
+      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="5" y1="12" x2="19" y2="12"></line>
+      </svg>
+    </button>
+    <button class="music-player-float-btn close-btn" aria-label="Close" title="Close">
+      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="18" y1="6" x2="6" y2="18"></line>
+        <line x1="6" y1="6" x2="18" y2="18"></line>
+      </svg>
+    </button>
+  </div>
+  <div class="music-player-float-drag-handle" title="Drag to move"></div>
+  <div class="music-player-float-content">
+    {{ $asideMusicItems := .Site.Params.aside.music.items | default (slice) }}
+    {{ if gt (len $asideMusicItems) 0 }}
+    {{ with index $asideMusicItems 0 }}
+      {{ if eq .server "local" }}
+        <audio controls preload="none" src="{{ .url }}">
+          您的浏览器不支持 audio Tags。
+        </audio>
+      {{ else }}
+        <meting-js
+          server="{{ .server }}"
+          type="{{ .type }}"
+          id="{{ .id }}"
+          {{ if site.Params.music.metingApi }}api="{{ site.Params.music.metingApi }}"{{ end }}
+          {{ if $floatConfig.autoplay }}autoplay="{{ $floatConfig.autoplay }}"{{ else if .autoplay }}autoplay="{{ .autoplay }}"{{ end }}
+          {{ if .theme }}theme="{{ .theme }}"{{ end }}
+          {{ if $floatConfig.loop }}loop="{{ $floatConfig.loop }}"{{ else if .loop }}loop="{{ .loop }}"{{ end }}
+          {{ if $floatConfig.order }}order="{{ $floatConfig.order }}"{{ else if .order }}order="{{ .order }}"{{ end }}
+          {{ if $floatConfig.volume }}volume="{{ $floatConfig.volume }}"{{ else if .volume }}volume="{{ .volume }}"{{ end }}
+          {{ if $floatConfig.listFolded }}list-folded="{{ $floatConfig.listFolded }}"{{ else if .listFolded }}list-folded="{{ .listFolded }}"{{ end }}
+          {{ if $floatConfig.listMaxHeight }}list-max-height="{{ $floatConfig.listMaxHeight }}"{{ else if .listMaxHeight }}list-max-height="{{ .listMaxHeight }}"{{ end }}
+          {{ if $floatConfig.mini }}mini="{{ $floatConfig.mini }}"{{ else if .mini }}mini="{{ .mini }}"{{ end }}
+          {{ if $floatConfig.fixed }}fixed="{{ $floatConfig.fixed }}"{{ else if .fixed }}fixed="{{ .fixed }}"{{ end }}
+        ></meting-js>
+      {{ end }}
+    {{ end }}
+    {{ end }}
+  </div>
+</div>
+<script>
+  window.musicFloatPlayerConfig = {
+    enabled: {{ $enableFloat }},
+    itemsCount: {{ if gt (len $asideMusicItems) 0 }}1{{ else }}0{{ end }},
+    dataSource: 'aside.music.items(fallback)'
+  };
+</script>
+    {{ end }}
+{{ end }}
+

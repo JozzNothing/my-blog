@@ -1,0 +1,61 @@
+{{- /* Button shortcode. Supports href, text, icon, color, size, outline, block, target, and rel. */ -}}
+
+{{- $href := .Get "href" | default "" -}}
+{{- $text := .Get "text" | default "" -}}
+{{- $icon := .Get "icon" | default "" -}}
+{{- $color := .Get "color" | default "default" -}}
+{{- $size := .Get "size" | default "normal" -}}
+{{- $outline := .Get "outline" | default "false" -}}
+{{- $block := .Get "block" | default "false" -}}
+{{- $target := .Get "target" | default "_self" -}}
+{{- $rel := .Get "rel" | default "" -}}
+
+{{- $buttonText := "" -}}
+{{- $hasInner := false -}}
+{{- if $text -}}
+  {{- $buttonText = $text -}}
+{{- else if .Inner -}}
+  {{- $buttonText = .Inner | markdownify -}}
+  {{- $hasInner = true -}}
+{{- else -}}
+  {{- $buttonText = "按钮" -}}
+{{- end -}}
+
+{{- /* Getbutton */ -}}
+{{- $buttonClasses := printf "shortcode-button shortcode-button-%s shortcode-button-%s" $color $size -}}
+{{- if eq $outline "true" -}}
+  {{- $buttonClasses = printf "%s shortcode-button-outline" $buttonClasses -}}
+{{- end -}}
+{{- if eq $block "true" -}}
+  {{- $buttonClasses = printf "%s shortcode-button-block" $buttonClasses -}}
+{{- end -}}
+
+{{- /* button */ -}}
+{{- $attrs := "" -}}
+{{- if $href -}}
+  {{- $attrs = printf "href=\"%s\"" $href -}}
+{{- end -}}
+{{- if and $href (ne $target "_self") -}}
+  {{- $attrs = printf "%s target=\"%s\"" $attrs $target -}}
+{{- end -}}
+{{- if and $href $rel -}}
+  {{- $attrs = printf "%s rel=\"%s\"" $attrs $rel -}}
+{{- end -}}
+
+{{- /* Source comment translated from the original theme */ -}}
+{{- if $href -}}
+  <a class="{{ $buttonClasses }}" {{ $attrs | safeHTMLAttr }}>
+    {{- if $icon -}}
+      <i class="{{ $icon }}"></i>
+    {{- end -}}
+    <span>{{- if $hasInner }}{{ $buttonText | safeHTML }}{{ else }}{{ $buttonText }}{{ end -}}</span>
+  </a>
+{{- else -}}
+  <button class="{{ $buttonClasses }}" type="button">
+    {{- if $icon -}}
+      <i class="{{ $icon }}"></i>
+    {{- end -}}
+    <span>{{- if $hasInner }}{{ $buttonText | safeHTML }}{{ else }}{{ $buttonText }}{{ end -}}</span>
+  </button>
+{{- end -}}
+

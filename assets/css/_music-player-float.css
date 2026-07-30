@@ -1,0 +1,165 @@
+/* =================================================================== floatingmusic playerstyles (component) position: page : floatingpage, page, , , =================================================================== */
+
+#music-player-float {
+  position: fixed;
+  left: 20px;
+  bottom: 20px;
+  z-index: 10000;
+  user-select: none;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+  cursor: default;
+}
+
+/* button */
+.music-player-float-controls {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: flex;
+  gap: 4px;
+  z-index: 10002;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+#music-player-float:hover .music-player-float-controls {
+  opacity: 1;
+}
+
+.music-player-float-btn {
+  width: 24px;
+  height: 24px;
+  border: none;
+  background: rgba(0, 0, 0, 0.6);
+  color: #fff;
+  border-radius: 4px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  transition: background 0.2s ease, transform 0.2s ease;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.music-player-float-btn:hover {
+  background: rgba(0, 0, 0, 0.8);
+  transform: scale(1.1);
+}
+
+.music-player-float-btn:active {
+  transform: scale(0.95);
+}
+
+.music-player-float-btn svg {
+  width: 14px;
+  height: 14px;
+  pointer-events: none;
+}
+
+/* Source comment translated from the original theme */
+.music-player-float-drag-handle {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 32px;
+  cursor: move;
+  z-index: 10001;
+  background: transparent;
+}
+
+/* content */
+.music-player-float-content {
+  position: relative;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+/* state */
+#music-player-float.minimized {
+  transform: scale(0.8);
+  opacity: 0.7;
+  pointer-events: none; /* , */
+}
+
+/* state, button */
+#music-player-float.minimized .music-player-float-controls {
+  opacity: 1;
+  pointer-events: auto; /* button */
+}
+
+/* state, (position) */
+#music-player-float.minimized .music-player-float-drag-handle {
+  pointer-events: auto; /* Source comment translated from the original theme */
+}
+
+/* state, content */
+#music-player-float.minimized .music-player-float-content {
+  opacity: 0.5;
+  pointer-events: none; /* content */
+}
+
+/* statehover */
+#music-player-float.minimized:hover {
+  transform: scale(0.85);
+  opacity: 0.9;
+}
+
+/* statehover, button */
+#music-player-float.minimized:hover .music-player-float-controls {
+  opacity: 1;
+}
+
+/* state */
+#music-player-float.closed {
+  display: none !important;
+}
+
+/* state */
+#music-player-float.dragging {
+  cursor: move;
+  transition: none;
+  z-index: 10003;
+}
+
+#music-player-float.dragging .music-player-float-drag-handle {
+  cursor: grabbing;
+}
+
+/* border radiusstyles */
+#music-player-float .aplayer {
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+/* localborder radius */
+#music-player-float audio {
+  border-radius: 12px;
+}
+
+/* Source comment translated from the original theme */
+.home #music-player-float {
+  z-index: 10001; /* (9999)button (10000) */
+}
+
+.home #music-player-float.dragging {
+  z-index: 10004;
+}
+
+/* responsive design */
+/* (768px)showfloating */
+@media (max-width: 768px) {
+  #music-player-float {
+    display: none !important;
+  }
+  
+  #music-player-float .aplayer {
+    border-radius: 8px;
+  }
+  
+  #music-player-float audio {
+    border-radius: 8px;
+  }
+}
+

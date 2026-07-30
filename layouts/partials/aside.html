@@ -1,0 +1,61 @@
+<!-- currentsidebar, , sidebarcomponent, /partials/aside/widgets -->
+
+
+<!-- Source comment translated from the original theme -->
+<!-- {{ if (default true .Site.Params.aside.showAuthor) }}
+<section class="aside-card author-card">
+  <div class="aside-avatar">
+    <img src="{{ .Site.Params.images.avatar | relURL }}" alt="avatar" onerror="this.src='{{ .Site.Params.images.fallbackImage | relURL }}'">
+  </div> -->
+
+  <!-- {{ if (default true .Site.Params.aside.showAuthor) }} <section class="aside-card author-card"> <div class="aside-avatar"> <img src="{{ .Site.Params.images.avatar | relURL }}" alt="avatar" onerror="this.src='{{ .Site.Params.images.fallbackImage | relURL }}'"> </div> -->
+  <!-- <div class="aside-social-inline">
+    {{ range .Site.Params.social.links }}
+    <a href="{{ .url }}" target="_blank" title="{{ .name }}" rel="noopener" {{ with .color }}style="background: {{ . }};"{{ end }}>
+      <i class="{{ .icon }}"></i>
+    </a>
+    {{ end }}
+  </div>
+
+  <div class="aside-name">{{ .Site.Params.author }}</div>
+  <div class="aside-desc">{{ .Site.Params.description }}</div>
+</section>
+{{ end }} -->
+
+<!-- : -->
+
+<!-- Latest Posts -->
+<!-- <section class="aside-card">
+  <h3 class="aside-title"><i class="far fa-clock"></i> Latest Posts</h3>
+  <div class="aside-recent">
+    {{ range first .Site.Params.aside.recentCount (where .Site.RegularPages "Type" "posts") }}
+      <a class="recent-item" href="{{ .RelPermalink }}">
+        {{ $thumb := .Params.cover }}
+        {{ if $thumb }}
+          <div class="recent-thumb">
+            <img src="{{ $thumb | relURL }}" alt="{{ .Title }}">
+          </div>
+        {{ end }}
+        <div class="recent-meta">
+          <div class="recent-title">{{ .Title }}</div>
+          <div class="recent-date">{{ .Date.Format "2006-01-02" }}</div>
+        </div>
+      </a>
+    {{ end }}
+  </div>
+</section> -->
+
+<!-- <div class="aside-social-inline"> {{ range .Site.Params.social.links }} <a href="{{ .url }}" target="_blank" title="{{ .name }}" rel="noopener" {{ with .color }}style="background: {{ . }};"{{ end }}> <i class="{{ .icon }}"></i> </a> {{ end }} </div> <div class="aside-name">{{ .Site.Params.author }}</div> <div class="aside-desc">{{ .Site.Params.description }}</div> </section> {{ end }} -->
+<!-- {{ partial "aside/recent-comments.html" . }} -->
+
+<!-- table of contentscomponent - {{ if .Site.Params.aside.showToc | default true }} <section class="aside-card"> <h3 class="aside-title"><i class="fas fa-list"></i> table of contents</h3> <div class="toc-content"> {{ if and (eq .Kind "page") (gt (len .TableOfContents) 32) }} {{ .TableOfContents | safeHTML }} {{ else }} <div class="toc-empty"> {{ if ne .Kind "page" }} table of contentspostpageshow {{ else }} posttable of contentscontent {{ end }} </div> {{ end }} </div> </section> {{ end }} -->
+<!-- {{ if .Site.Params.aside.showTags | default true }}
+<section class="aside-card">
+  <h3 class="aside-title"><i class="fas fa-tags"></i> Tags</h3>
+  <div class="tag-cloud">
+    {{ range .Site.Taxonomies.tags }}
+    <a class="tag-link" href="{{ .Page.Permalink }}">{{ .Page.Title }}<sup>{{ .Count }}</sup></a>
+    {{ end }}
+  </div>
+</section>
+{{ end }} -->

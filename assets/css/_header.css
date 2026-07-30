@@ -1,0 +1,22 @@
+.site-header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1rem 2rem; border-bottom: 1px solid var(--fg);
+    position: relative; z-index: 2000; /* content */
+  }
+  
+  /* - styles, */
+  .site-header.sticky {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    background: var(--bg); /* background, transparent */
+  }
+  
+  /* , bodyAddpadding, content */
+  body.header-fixed {
+    padding-top: 73px; /* height */
+  }
+  
+  .site-header .logo { font-size: 1.25rem; font-weight: 700; }
+  .site-nav a { margin-left: 1rem; }

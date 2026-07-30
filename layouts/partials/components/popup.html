@@ -1,0 +1,108 @@
+{{/* popupcomponent */}}
+{{ $popupConfig := .Site.Params.popup }}
+{{ if and $popupConfig $popupConfig.enable }}
+  {{/* popupcomponent */}}
+  {{ $popupData := index site.Data "popup" }}
+  {{ if $popupData }}
+    {{ range $popupData }}
+      {{ if .enable }}
+        {{/* data/popup.yaml popupsettings */}}
+        {{ $shouldShow := false }}
+        {{ if .showOnPages }}
+          {{ if in .showOnPages "all" }}
+            {{ $shouldShow = true }}
+          {{ else }}
+            {{/* data/popup.yaml popupsettings */}}
+            {{ if and (eq $.Kind "home") (in .showOnPages "home") }}
+              {{ $shouldShow = true }}
+            {{ end }}
+            {{/* Checkshowcurrentpage */}}
+            {{ if and (eq $.Kind "page") (eq $.Type "posts") (in .showOnPages "posts") }}
+              {{ $shouldShow = true }}
+            {{ end }}
+            {{/* Checkshowcurrentpage */}}
+            {{ if and (eq $.Kind "page") (ne $.Type "posts") (in .showOnPages "pages") }}
+              {{ $shouldShow = true }}
+            {{ end }}
+          {{ end }}
+        {{ else }}
+          {{ $shouldShow = true }}
+        {{ end }}
+        
+        {{ if $shouldShow }}
+          {{ $popupId := .id | default "popup-default" }}
+          {{ $mode := .mode | default "modal" }}
+          {{ $position := .position | default "center" }}
+          {{ $width := .width | default "500px" }}
+          {{ $height := .height | default "auto" }}
+          {{ $zIndex := $popupConfig.zIndex | default 10000 }}
+          
+          <div class="popup-container popup-{{ $mode }} popup-{{ $position }}" 
+               id="{{ $popupId }}"
+               data-popup-id="{{ $popupId }}"
+               data-mode="{{ $mode }}"
+               data-position="{{ $position }}"
+               data-width="{{ $width }}"
+               data-height="{{ $height }}"
+               data-show-close="{{ .showCloseButton | default true }}"
+               data-show-overlay="{{ .showOverlay | default true }}"
+               data-close-on-overlay="{{ .closeOnOverlayClick | default true }}"
+               data-close-on-escape="{{ .closeOnEscape | default true }}"
+               data-auto-close="{{ .autoClose | default false }}"
+               data-delay="{{ .delay | default 0 }}"
+               data-cookie-name="{{ .cookieName | default "" }}"
+               data-cookie-expire="{{ .cookieExpire | default 0 }}"
+               data-show-once="{{ .showOnce | default false }}"
+               style="z-index: {{ $zIndex }}; display: none;">
+            
+            {{/* Check */}}
+            {{ $showOverlayValue := .showOverlay | default true }}
+            {{ if and (eq $mode "modal") $showOverlayValue }}
+              <div class="popup-overlay"></div>
+            {{ end }}
+            
+            {{/* Check */}}
+            <div class="popup-content" style="width: {{ $width }}; height: {{ $height }};">
+              {{/* Checkpost */}}
+              {{ $showCloseButtonValue := .showCloseButton | default true }}
+              {{ if $showCloseButtonValue }}
+                <button class="popup-close" aria-label="Close">
+                  <i class="fas fa-times"></i>
+                </button>
+              {{ end }}
+              
+              {{/* Checkpost */}}
+              {{ if .title }}
+                <div class="popup-header">
+                  <h3 class="popup-title">{{ .title }}</h3>
+                </div>
+              {{ end }}
+              
+              {{/* Content */}}
+              <div class="popup-body">
+                {{ .content | safeHTML }}
+              </div>
+            </div>
+            
+            {{/* Checkpage */}}
+            {{ if .customCSS }}
+              <style>
+                {{ .customCSS | safeCSS }}
+              </style>
+            {{ end }}
+          </div>
+          
+          {{/* Checkpage */}}
+          {{ if .customJS }}
+            <script>
+              (function() {
+                {{ .customJS | safeJS }}
+              })();
+            </script>
+          {{ end }}
+        {{ end }}
+      {{ end }}
+    {{ end }}
+  {{ end }}
+{{ end }}
+

@@ -1,0 +1,25 @@
+{{ if and site.Params.comment.enable (eq site.Params.comment.system "artalk") }}
+<!-- hidecontainer: -->
+<div id="artalk-global" style="display:none"></div>
+<script>
+(function(){
+  if (window.atkInstance) return;          // Return
+  const server = '{{ site.Params.comment.artalk.server }}'.trim();
+  const siteName = '{{ site.Params.comment.artalk.site }}';
+
+  function waitRes(){
+    if (typeof Artalk === 'undefined') { setTimeout(waitRes,100); return; }
+
+    // Create
+    window.atkInstance = Artalk.init({
+      el: '#artalk-global',
+      server: server,
+      site: siteName
+      /* default */
+    });
+  }
+  waitRes();
+})();
+
+</script>
+{{ end }}

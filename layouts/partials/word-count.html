@@ -1,0 +1,51 @@
+{{- /* : 1. RemoveHTMLtags 2. Removecode blockcontent (code) 3. 4. Return */ -}}
+
+{{- $content := .Content -}}
+{{- $plainContent := $content | plainify -}}
+
+{{- /* Removecode blockcontent (```content) */ -}}
+{{- $plainContent = replaceRE "```[\\s\\S]*?```" "" $plainContent -}}
+
+{{- /* Removecode (`content) */ -}}
+{{- $plainContent = replaceRE "`[^`]*?`" "" $plainContent -}}
+
+{{- /* RemoveMarkdownlink, link */ -}}
+{{- $plainContent = replaceRE "\\[([^\\]]+)\\]\\([^)]+\\)" "$1" $plainContent -}}
+
+{{- /* Removeimage */ -}}
+{{- $plainContent = replaceRE "!\\[[^\\]]*\\]\\([^)]+\\)" "" $plainContent -}}
+
+{{- /* Remove */ -}}
+{{- $plainContent = replaceRE "\\s+" " " $plainContent -}}
+
+{{- /* () */ -}}
+{{- $chineseChars := findRE "[\\x{4e00}-\\x{9fa5}\\x{3000}-\\x{303F}\\x{FF00}-\\x{FFEF}]" $plainContent -}}
+{{- $chineseCount := len $chineseChars -}}
+
+{{- /* Remove */ -}}
+{{- $englishContent := replaceRE "[\\x{4e00}-\\x{9fa5}\\x{3000}-\\x{303F}\\x{FF00}-\\x{FFEF}]" "" $plainContent -}}
+{{- $englishContent = replaceRE "[^a-zA-Z0-9\\s]" "" $englishContent -}}
+{{- $englishContent = strings.TrimSpace $englishContent -}}
+
+{{- $englishWords := 0 -}}
+{{- if ne $englishContent "" -}}
+  {{- $wordsList := split $englishContent " " -}}
+  {{- $validWords := slice -}}
+  {{- range $wordsList -}}
+    {{- if ne (strings.TrimSpace .) "" -}}
+      {{- $validWords = $validWords | append . -}}
+    {{- end -}}
+  {{- end -}}
+  {{- $englishWords = len $validWords -}}
+{{- end -}}
+
+{{- /* = + */ -}}
+{{- $totalWords := add $chineseCount $englishWords -}}
+
+{{- /* Calculate0, HugoWordCount */ -}}
+{{- if eq $totalWords 0 -}}
+  {{- $totalWords = .WordCount -}}
+{{- end -}}
+
+{{- $totalWords -}}
+
