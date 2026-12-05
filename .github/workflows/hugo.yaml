@@ -25,7 +25,7 @@ jobs:
     env:
       HUGO_VERSION: 0.161.1
       NODE_VERSION: 24
-      SITE_URL: https://do2z57.kcsc.vn/
+      SITE_URL: https://jozznothing.github.io/my-blog/
       TZ: Asia/Ho_Chi_Minh
     steps:
       - name: Checkout
