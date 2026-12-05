@@ -4,6 +4,8 @@
 # Adjust the relevant settings for your site
 # ===== Site Basics =====
 baseURL = 'https://jozznothing.github.io/my-blog/'  # Base URL; change this to your real domain in production
+canonifyURLs = true
+relativeURLs = false
 locale = 'en-US'  # Site language code
 title = "do2z57's blog"  # Site title
 theme = 'demius'
